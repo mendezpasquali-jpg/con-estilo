@@ -2,32 +2,17 @@
 import { sitio, horarioAgrupado, direccionCompleta } from './sitio';
 
 export const portada = {
-  // El H1 lleva la búsqueda local; la frase grande es la propuesta.
-  h1: `Peluquería unisex en ${sitio.direccion.barrio}, ${sitio.direccion.ciudad}`,
-  // La frase va en primera persona, como la diría Carla en el sillón. Sale de
-  // lo que repiten sus reseñas: "te dice lo que te va a quedar bien".
-  frase: ['Contame qué querés.', 'Te digo qué te queda bien.'],
-  firma: 'Carla, peluquera',
-  bajada: 'Peluquería unisex en El Tirol 625. Cortes, color, tratamientos y peinados, con turno de martes a sábado.',
-  pendiente: 'Confirmar con Carla la frase principal (está escrita en primera persona, como si la dijera ella) y la bajada.',
-};
-
-export const proceso = {
-  pendiente: 'Borrador. Confirmar con Carla que así trabaja, sobre todo lo de pedir foto antes del turno.',
-  titulo: 'Del WhatsApp al sillón',
-  pasos: [
-    { titulo: 'Escribís', texto: 'Contás qué te querés hacer. Si es color o un tratamiento, mandá una foto de tu pelo con luz de día.' },
-    { titulo: 'Carla mira tu pelo', texto: 'Antes de empezar revisa cómo está y te dice qué se puede hacer y qué no.' },
-    { titulo: 'Se hace', texto: 'Lo que acordaron, con el tiempo que lleve. Si es color, calculá que el turno es largo.' },
-    { titulo: 'Te vas sabiendo', texto: 'Cómo lavarlo, qué productos usar y cuándo conviene volver.' },
-  ],
+  // H1 con la búsqueda local, escrito como una oración y no como etiqueta.
+  h1: `Peluquería unisex en ${sitio.direccion.barrio}, ${sitio.direccion.ciudad}.`,
+  bajada: 'Atiende Carla, con turno. Tocá lo que te querés hacer y el mensaje sale escrito.',
+  pendiente: 'Confirmar con Carla la bajada y las opciones del mensaje.',
 };
 
 export const sobreCarla = {
-  titulo: 'Te atiende Carla',
+  titulo: 'Carla',
   // Lo único que se afirma sale de las reseñas públicas de Google.
-  destacado:
-    'Muchas de sus clientas van hace años. Lo que más destacan es la atención y que les dice, sin vueltas, qué les va a quedar bien.',
+  texto:
+    'Muchas de sus clientas van hace años. En las reseñas lo que más se repite es la atención, y que les dice sin vueltas qué les va a quedar bien.',
   bio: [
     'Trayectoria de Carla: cuántos años lleva en el oficio y cómo empezó.',
     'Formación: cursos, especializaciones en color o tratamientos, marcas con las que se capacitó.',
@@ -36,7 +21,14 @@ export const sobreCarla = {
   pendiente: 'Bio de Carla: la redacta ella. Los tres párrafos de abajo son solo la guía de qué contar.',
 };
 
+export const pendientePreguntas = 'Confirmar con Carla cómo es el turno, sobre todo lo de pedir foto antes.';
+
 export const preguntas = [
+  {
+    pregunta: '¿Cómo es el turno?',
+    respuesta:
+      'Le escribís a Carla por WhatsApp y arreglan día y hora. Si es color o un tratamiento, mandale antes una foto de tu pelo con luz de día. En el sillón, antes de empezar, mira cómo está el pelo y te dice qué se puede hacer.',
+  },
   {
     pregunta: '¿Cómo pido turno?',
     respuesta: `Por WhatsApp al ${sitio.telefono.visible}. Decí qué te querés hacer y qué días podés.`,

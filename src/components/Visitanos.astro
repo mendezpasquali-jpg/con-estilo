@@ -1,122 +1,65 @@
 ---
-import EncabezadoSeccion from './EncabezadoSeccion.astro';
+// Dirección y horarios. El mapa de Google se carga solo si la persona lo pide
+// (no hay mapa de mentira mientras tanto).
 import Icono from './Icono.astro';
 import EstadoAbierto from './EstadoAbierto.astro';
-import { sitio, enlaceWhatsApp, horarioSemanal } from '../data/sitio';
+import { sitio, horarioSemanal } from '../data/sitio';
 
 const semana = horarioSemanal();
 ---
-<section id="visitanos" class="seccion" aria-labelledby="visitanos-titulo">
+<section id="visitanos" class="donde" aria-labelledby="visitanos-titulo">
   <div class="contenedor">
-    <EncabezadoSeccion numero="08" texto="Visitanos" />
-
-    <div class="mt-12 grid gap-14 lg:mt-16 lg:grid-cols-12 lg:gap-8">
-      <div class="lg:col-span-5">
-        <h2 id="visitanos-titulo" class="titulo" data-aparece>
-          {sitio.direccion.calle},<br />{sitio.direccion.barrio}
+    <div class="donde-grilla">
+      <div>
+        <h2 id="visitanos-titulo" class="titulo">
+          {sitio.direccion.calle}
+          <span class="block text-gris">{sitio.direccion.barrio}, {sitio.direccion.ciudad}</span>
         </h2>
-        <address class="mt-6 not-italic text-grafito" data-aparece style="--orden:1">
-          {sitio.direccion.ciudad}, {sitio.direccion.codigoPostal}
-        </address>
-
-        <div class="mt-12" data-aparece style="--orden:2">
-          <div class="flex items-baseline justify-between gap-4">
-            <h3 class="etiqueta">Horario</h3>
-            <EstadoAbierto class="text-sm text-grafito" />
-          </div>
-          <table class="horario mt-4">
-            <caption class="sr-only">Horario de atención</caption>
-            <tbody>
-              {semana.map((d) => (
-                <tr data-dia={d.dia} class:list={[d.horas === 'Cerrado' && 'cerrado']}>
-                  <th scope="row">{d.nombre}</th>
-                  <td>{d.horas}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div class="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-aparece style="--orden:3">
-          <a href={enlaceWhatsApp()} class="btn" target="_blank" rel="noopener">
-            <Icono nombre="whatsapp" /> Pedir turno
-          </a>
-          <a href={sitio.telefono.enlace} class="btn btn-contorno">
-            <Icono nombre="telefono" /> {sitio.telefono.visible}
-          </a>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href={sitio.google.comoLlegar} class="btn" target="_blank" rel="noopener">Cómo llegar</a>
+          <a href={sitio.telefono.enlace} class="btn btn-claro"><Icono nombre="telefono" /> {sitio.telefono.visible}</a>
         </div>
       </div>
 
-      <div class="lg:col-span-6 lg:col-start-7" data-aparece style="--orden:1">
-        <div class="mapa oscuro" data-mapa data-src={sitio.google.mapaEmbebido}>
-          <div class="mapa-fachada">
-            <svg class="mapa-trama" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <g fill="none" stroke="currentColor" stroke-width="1">
-                <path d="M-20 90 L420 60" /><path d="M-20 170 L420 150" /><path d="M-20 262 L420 250" /><path d="M-20 340 L420 332" />
-                <path d="M70 -20 L95 420" /><path d="M160 -20 L178 420" /><path d="M250 -20 L262 420" /><path d="M335 -20 L344 420" />
-                <path d="M-20 400 C 120 300, 220 260, 420 120" stroke-width="2" />
-              </g>
-            </svg>
-            <div class="mapa-pin" aria-hidden="true">
-              <span></span>
-            </div>
-            <div class="mapa-info">
-              <p class="etiqueta">{sitio.direccion.barrio} · {sitio.direccion.ciudad}</p>
-              <p class="subtitulo mt-2 text-papel">{sitio.nombre}</p>
-              <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <button type="button" class="btn" data-cargar-mapa>Ver mapa</button>
-                <a href={sitio.google.comoLlegar} class="enlace text-papel" target="_blank" rel="noopener">
-                  Cómo llegar <Icono nombre="flecha-diagonal" />
-                </a>
-              </div>
-              <p class="mt-4 text-xs text-ceniza">El mapa es de Google y se carga solo si lo abrís.</p>
-            </div>
-          </div>
-        </div>
+      <div>
+        <h3 class="subtitulo">Horario</h3>
+        <EstadoAbierto class="nota mt-2" />
+        <table class="horario mt-6">
+          <caption class="sr-only">Horario de atención</caption>
+          <tbody>
+            {semana.map((d) => (
+              <tr data-dia={d.dia} class:list={[d.horas === 'Cerrado' && 'cerrado']}>
+                <th scope="row">{d.nombre}</th>
+                <td>{d.horas}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+    </div>
+
+    <div class="mapa" data-mapa data-src={sitio.google.mapaEmbebido}>
+      <button type="button" class="enlace mapa-boton" data-cargar-mapa>Mostrar el mapa acá</button>
+      <p class="nota">El mapa es de Google y se carga solo si lo abrís.</p>
     </div>
   </div>
 </section>
 
 <style>
-  .horario { width: 100%; border-collapse: collapse; border-top: 1px solid var(--color-tinta); }
-  .horario tr { border-bottom: 1px solid var(--color-bruma); }
-  .horario th, .horario td { padding: 0.85rem 0; text-align: left; font-weight: 400; }
-  .horario td { text-align: right; font-feature-settings: 'tnum'; }
-  .horario tr.cerrado { color: var(--color-piedra); }
-  .horario tr.hoy th, .horario tr.hoy td { font-weight: 600; color: var(--color-tinta); }
-  .horario tr.hoy th::after { content: ' · hoy'; font-weight: 400; color: var(--color-piedra); }
+  .donde { padding-block: clamp(5rem, 12vw, 10rem); }
+  .donde-grilla { display: grid; gap: 3.5rem; }
+  @media (min-width: 64rem) { .donde-grilla { grid-template-columns: 7fr 5fr; gap: clamp(3rem, 7vw, 7rem); } }
 
-  .mapa { position: relative; aspect-ratio: 1; overflow: hidden; }
-  @media (min-width: 64rem) { .mapa { aspect-ratio: 5 / 6; } }
-  .mapa :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.05); }
-  .mapa-fachada { position: absolute; inset: 0; }
-  .mapa-trama { position: absolute; inset: 0; width: 100%; height: 100%; color: #34312e; }
-  .mapa-pin { position: absolute; left: 52%; top: 42%; transform: translate(-50%, -50%); }
-  .mapa-pin span {
-    display: block;
-    width: 1rem;
-    height: 1rem;
-    background: var(--color-papel);
-    border-radius: 50%;
-    box-shadow: 0 0 0 0.5rem rgb(245 243 239 / 0.12), 0 0 0 1.25rem rgb(245 243 239 / 0.05);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .mapa-pin span { animation: pulso 3s var(--ease-out) infinite; }
-  }
-  @keyframes pulso {
-    0% { box-shadow: 0 0 0 0 rgb(245 243 239 / 0.3), 0 0 0 0 rgb(245 243 239 / 0.1); }
-    100% { box-shadow: 0 0 0 1.25rem rgb(245 243 239 / 0), 0 0 0 2.5rem rgb(245 243 239 / 0); }
-  }
-  .mapa-info {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-    background: var(--color-tinta);
-    border-top: 1px solid color-mix(in srgb, var(--color-papel) 16%, transparent);
-  }
+  .horario { width: 100%; max-width: 26rem; border-collapse: collapse; font-variant-numeric: lining-nums; }
+  .horario th, .horario td { padding: 0.35rem 0; text-align: left; font-weight: 400; }
+  .horario td { text-align: right; }
+  .horario tr.cerrado { color: var(--color-gris); }
+  .horario tr.hoy th, .horario tr.hoy td { font-weight: 600; }
+
+  .mapa { margin-top: clamp(3.5rem, 7vw, 5.5rem); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem; }
+  .mapa-boton { background: none; border: 0; padding: 0; font: inherit; min-height: 2.75rem; }
+  .mapa.cargado { display: block; aspect-ratio: 16 / 7; min-height: 22rem; }
+  .mapa :global(iframe) { width: 100%; height: 100%; border: 0; filter: grayscale(1); }
 </style>
 
 <script>
@@ -135,8 +78,8 @@ const semana = horarioSemanal();
     iframe.loading = 'lazy';
     iframe.referrerPolicy = 'no-referrer-when-downgrade';
     iframe.allowFullscreen = true;
-    cont.querySelector('.mapa-fachada')?.remove();
-    cont.append(iframe);
+    cont.replaceChildren(iframe);
+    cont.classList.add('cargado');
     iframe.focus();
   });
 </script>

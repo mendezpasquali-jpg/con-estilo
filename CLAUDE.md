@@ -12,10 +12,24 @@ Leer primero [BRIEF.md](BRIEF.md) (datos confirmados y pendientes) y [marca/READ
 - No marcar AggregateRating ni Review en el JSON-LD (reseñas propias de un negocio local: Google no las admite).
 
 ## Marca
-- Solo los 7 colores y las 2 familias de `src/styles/global.css` (`@theme` resetea el resto). Nada de colores nuevos.
-- Radio de borde cero. Filetes de 1 px en vez de sombras. Sin degradés ni brillos.
+- Paleta del local: blanco y negro puros, grises neutros (`src/styles/global.css`). Nada de crema ni de negros tintados.
+- Dos familias: EB Garamond (títulos y texto) y Jost (botones, navegación y notas chicas). Nada más.
+- Esquinas rectas, salvo el "espejo" (arco) para fotos de personas.
 - Texto visible: sin rayas largas (em-dash), sin emojis, sin frases infladas, sin itálicas decorativas en títulos. Voseo.
 - El logo se cambia en `marca/generador/build_logo.py`, nunca a mano en los SVG. Después: `npm run imagenes`.
+
+## Señales de sitio hecho con IA (prohibidas)
+Fuentes: guía `frontend-design` de Anthropic (sep. 2026), Paralect y Falia. Revisadas el 2026-12-16.
+- Etiquetas en MAYÚSCULAS espaciadas arriba de los títulos, o etiquetas que solo nombran la sección.
+- Numeración 01 / 02 / 03 en cosas que no son una secuencia.
+- Filetes finos de 1 px separando todo ("diseño de diario"). Agrupar con espacio.
+- Datos unidos con puntos medios ("A · B · C") en texto visible. Flechas pegadas a botones y enlaces.
+- Número grande con etiqueta chica (tipo "4,7 en Google" gigante).
+- Animaciones de aparición en cada sección al hacer scroll; efecto hover en cada tarjeta o fila.
+- Movimiento que no dice nada: cintas que corren, puntos que laten, cursores que parpadean.
+- Huecos en lugar de fotos en el sitio publicado: sin foto real, la sección no se publica o se diseña sin foto.
+- Una sola palabra destacada en el título con otro color o itálica.
+- "No es X, es Y", enumeraciones de a tres por costumbre, frases redondas tipo eslogan.
 
 ## CSS
 - Los `<style>` de componente no van en capa y **le ganan a las utilidades de Tailwind**. Si un componente fija
@@ -24,8 +38,9 @@ Leer primero [BRIEF.md](BRIEF.md) (datos confirmados y pendientes) y [marca/READ
 - Cada `:hover` escrito a mano va dentro de `@media (hover: hover) and (pointer: fine)`, con su `:active` para táctil.
 
 ## Movimiento
-- Las apariciones por scroll (`data-aparece`) mueven solo `transform`. Nunca arrancar desde `opacity: 0`.
-- Curvas y duraciones desde los tokens (`--ease-out`, `--dur-*`). Todo respeta `prefers-reduced-motion`.
+- Un solo momento propio: la entrada del mensaje de la portada al cargar. El resto del movimiento responde a una
+  acción de la persona (tocar una opción, abrir el menú, el visor o el mapa).
+- Nada arranca desde `opacity: 0` al cargar. Curvas y duraciones desde los tokens. Todo respeta `prefers-reduced-motion`.
 
 ## Verificar antes de dar algo por terminado
 - `npm run build` sin errores y `grep -ci pendiente dist/index.html` en 0.

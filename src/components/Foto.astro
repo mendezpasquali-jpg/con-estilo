@@ -63,15 +63,15 @@ const dev = import.meta.env.DEV;
     place-items: center;
     /* Trama muy leve para que el bloque no se lea como un error. */
     background-image:
-      repeating-linear-gradient(135deg, transparent 0 11px, rgb(21 20 19 / 0.035) 11px 12px);
+      repeating-linear-gradient(135deg, transparent 0 11px, rgb(0 0 0 / 0.035) 11px 12px);
   }
-  .foto-claro { background: #e9e5de; color: var(--color-bruma); }
-  .foto-claro .marcador :global(.marcador-corona) { color: #d6d0c6; }
+  .foto-claro { background: #eeeeee; color: var(--color-niebla); }
+  .foto-claro .marcador :global(.marcador-corona) { color: #d9d9d9; }
   .foto-oscuro { background: var(--color-grafito); }
   .foto-oscuro .marcador {
-    background-image: repeating-linear-gradient(135deg, transparent 0 11px, rgb(245 243 239 / 0.035) 11px 12px);
+    background-image: repeating-linear-gradient(135deg, transparent 0 11px, rgb(255 255 255 / 0.035) 11px 12px);
   }
-  .foto-oscuro .marcador :global(.marcador-corona) { color: #3a3734; }
+  .foto-oscuro .marcador :global(.marcador-corona) { color: #3a3a3a; }
   .marcador :global(.marcador-corona) { width: clamp(3rem, 22%, 7rem); height: auto; }
   .marcador-nota {
     position: absolute;

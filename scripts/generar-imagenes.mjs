@@ -4,8 +4,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
-const TINTA = '#151413';
-const PAPEL = '#F5F3EF';
+const TINTA = '#000000';
+const PAPEL = '#FFFFFF';
 const raiz = new URL('../', import.meta.url);
 const pub = (f) => new URL(`public/${f}`, raiz);
 

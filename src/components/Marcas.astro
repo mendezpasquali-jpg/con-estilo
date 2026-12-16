@@ -10,10 +10,10 @@ const ejemplo = ['Marca 1', 'Marca 2', 'Marca 3', 'Marca 4'];
 ---
 {
   mostrar && (
-    <div class="contenedor pb-[clamp(4rem,8vw,6rem)]">
+    <div class="contenedor pb-[clamp(5rem,10vw,8rem)]">
       <Pendiente nota={pendienteMarcas} class={marcas.length ? undefined : 'opacity-60'}>
         <div class="marcas">
-          <p class="etiqueta">Trabaja con</p>
+          <p class="nota">Carla trabaja con</p>
           <ul>
             {(marcas.length ? marcas : ejemplo).map((m) => (
               <li>{m}</li>
@@ -29,8 +29,6 @@ const ejemplo = ['Marca 1', 'Marca 2', 'Marca 3', 'Marca 4'];
   .marcas {
     display: grid;
     gap: 1.25rem;
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--color-bruma);
   }
   @media (min-width: 48rem) { .marcas { grid-template-columns: 12rem 1fr; align-items: baseline; } }
   ul { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; }

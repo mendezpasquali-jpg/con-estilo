@@ -36,7 +36,7 @@ const dev = import.meta.env.DEV;
   </div>
   <figcaption class="mt-5 flex flex-wrap items-baseline justify-between gap-2">
     <span class="subtitulo">{item.titulo}</span>
-    <span class="text-piedra">{item.detalle}</span>
+    <span class="text-gris">{item.detalle}</span>
   </figcaption>
 </figure>
 
@@ -47,17 +47,15 @@ const dev = import.meta.env.DEV;
   .ad-capa :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .ad-antes { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
   .ad-vacio { width: 100%; height: 100%; }
-  .ad-vacio-antes { background: #d9d3c9 repeating-linear-gradient(135deg, transparent 0 11px, rgb(21 20 19 / 0.04) 11px 12px); }
-  .ad-vacio-despues { background: #ebe7e0 repeating-linear-gradient(45deg, transparent 0 11px, rgb(21 20 19 / 0.03) 11px 12px); }
+  .ad-vacio-antes { background: #dcdcdc repeating-linear-gradient(135deg, transparent 0 11px, rgb(0 0 0 / 0.04) 11px 12px); }
+  .ad-vacio-despues { background: #eeeeee repeating-linear-gradient(45deg, transparent 0 11px, rgb(0 0 0 / 0.03) 11px 12px); }
   .ad-chip {
     position: absolute;
     top: 1rem;
     left: 1rem;
     padding: 0.35rem 0.6rem;
-    background: var(--color-papel);
-    font: 500 0.6875rem/1 var(--font-sans);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    background: var(--color-blanco);
+    font: 400 0.9375rem/1 var(--font-sans);
   }
   .ad-chip-der { left: auto; right: 1rem; }
   .ad-divisor {
@@ -66,7 +64,7 @@ const dev = import.meta.env.DEV;
     bottom: 0;
     left: var(--pos);
     width: 1px;
-    background: var(--color-papel);
+    background: var(--color-blanco);
     pointer-events: none;
   }
   .ad-manija {
@@ -78,8 +76,8 @@ const dev = import.meta.env.DEV;
     width: 3rem;
     height: 3rem;
     transform: translate(-50%, -50%);
-    background: var(--color-papel);
-    color: var(--color-tinta);
+    background: var(--color-blanco);
+    color: var(--color-negro);
     border-radius: 50%;
     transition: transform var(--dur-rapida) var(--ease-out);
   }
@@ -92,7 +90,7 @@ const dev = import.meta.env.DEV;
     opacity: 0;
     cursor: ew-resize;
   }
-  .ad-marco:has(.ad-rango:focus-visible) .ad-manija { outline: 2px solid var(--color-tinta); outline-offset: 3px; }
+  .ad-marco:has(.ad-rango:focus-visible) .ad-manija { outline: 2px solid var(--color-negro); outline-offset: 3px; }
   .ad-marco:has(.ad-rango:active) .ad-manija { transform: translate(-50%, -50%) scale(0.92); }
   .ad-nota {
     position: absolute;

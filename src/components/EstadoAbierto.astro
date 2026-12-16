@@ -1,31 +1,19 @@
 ---
-// "Abierto ahora" / "Cerrado, abre el martes a las 10 h", calculado en el
-// navegador con la hora de Córdoba. Sin JS queda el resumen de horarios.
+// "Hoy atiende hasta las 18." / "Ahora está cerrado, abre el martes a las 10.",
+// calculado en el navegador con la hora de Córdoba. Sin JS queda el resumen
+// de horarios.
 import { sitio, zonaHoraria, horarioAgrupado } from '../data/sitio';
 
 interface Props { class?: string }
 const { class: clase } = Astro.props;
-const resumen = horarioAgrupado().map((h) => `${h.dias}, ${h.horas}`).join(' · ');
+const resumen = horarioAgrupado().map((h) => `${h.dias}, de ${h.horas}`).join('; ') + '.';
 ---
 <p class:list={['estado', clase]} data-estado-abierto data-horarios={JSON.stringify(sitio.horarios)} data-zona={zonaHoraria}>
-  <span class="punto" aria-hidden="true"></span>
   <span class="texto">{resumen}</span>
 </p>
 
 <style>
-  .estado { display: inline-flex; align-items: center; gap: 0.6rem; }
-  .punto {
-    width: 0.5rem;
-    height: 0.5rem;
-    flex: none;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-  }
-  .estado[data-abierto='si'] .punto { background: currentColor; }
-  @media (prefers-reduced-motion: no-preference) {
-    .estado[data-abierto='si'] .punto { animation: late 2.4s ease-in-out infinite; }
-  }
-  @keyframes late { 50% { transform: scale(0.6); } }
+  .estado { margin: 0; }
 </style>
 
 <script>
@@ -57,17 +45,17 @@ const resumen = horarioAgrupado().map((h) => `${h.dias}, ${h.horas}`).join(' · 
     const { dia, min } = ahoraEn(zona);
     const hoy = horarios.find((h) => h.dia === dia);
     if (hoy && min >= minutos(hoy.abre) && min < minutos(hoy.cierra)) {
-      return { abierto: true, texto: `Abierto ahora · cierra a las ${hora(hoy.cierra)} h` };
+      return { abierto: true, texto: `Hoy atiende hasta las ${hora(hoy.cierra)}.` };
     }
     if (hoy && min < minutos(hoy.abre)) {
-      return { abierto: false, texto: `Cerrado · abre hoy a las ${hora(hoy.abre)} h` };
+      return { abierto: false, texto: `Hoy abre a las ${hora(hoy.abre)}.` };
     }
     for (let i = 1; i <= 7; i++) {
       const d = (dia + i) % 7;
       const h = horarios.find((x) => x.dia === d);
       if (h) {
         const cuando = i === 1 ? 'mañana' : `el ${nombres[d]}`;
-        return { abierto: false, texto: `Cerrado · abre ${cuando} a las ${hora(h.abre)} h` };
+        return { abierto: false, texto: `Ahora está cerrado. Abre ${cuando} a las ${hora(h.abre)}.` };
       }
     }
     return null;

@@ -31,15 +31,18 @@ cd ../logo && for f in isotipo logotipo logo-vertical logo-horizontal; do sed 's
 
 ## Paleta
 
+Cambiada el 2026-12-16 a blanco y negro puros, como el local (paredes blancas, muebles negros). El fondo crema
+anterior era la señal más reconocible de sitio hecho con IA.
+
 | Token | HEX | Uso |
 |---|---|---|
-| Tinta | `#151413` | Texto principal, botones, fondos oscuros |
-| Grafito | `#2A2826` | Texto de párrafo, superficies oscuras secundarias |
-| Piedra | `#6B665F` | Texto secundario sobre claro (5,1:1) |
-| Ceniza | `#A39D94` | Texto secundario sobre oscuro (6,8:1). Sobre claro, solo decorativo |
-| Bruma | `#DDD8D0` | Filetes, bordes, divisores |
-| Papel | `#F5F3EF` | Fondo general |
-| Blanco | `#FFFFFF` | Tarjetas |
+| Negro | `#000000` | Texto, botones, la carta de servicios y el pie |
+| Grafito | `#2B2B2B` | Hover de botones, texto de respuestas |
+| Gris | `#666666` | Texto secundario sobre blanco (5,7:1) |
+| Ceniza | `#A6A6A6` | Texto secundario sobre negro (8,6:1) |
+| Niebla | `#E8E8E8` | Bordes de las opciones |
+| Humo | `#F4F4F4` | Fondo de la sección de preguntas |
+| Blanco | `#FFFFFF` | Fondo general |
 
 ## Tipografías
 

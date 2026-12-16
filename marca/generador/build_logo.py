@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
 GARAMOND = os.path.join(HERE, "fonts", "EBGaramond.ttf")
 JOST = os.path.join(HERE, "fonts", "Jost.ttf")
-INK = "#151413"
+INK = "#000000"
 
 # Corona: cinco puntas, la central mas alta, valles concavos y una banda
 # fina separada por una luz.

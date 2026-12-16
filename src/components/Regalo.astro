@@ -14,7 +14,7 @@ const mostrar = regalo.activo || import.meta.env.DEV;
     <section class="regalo oscuro" aria-labelledby="regalo-titulo">
       <div class="contenedor">
         <Pendiente nota={regalo.pendiente}>
-          <div class="regalo-caja" data-aparece>
+          <div class="regalo-caja">
             <Logo variante="isotipo" class="regalo-corona" decorativo />
             <div>
               <h2 id="regalo-titulo" class="titulo">{regalo.titulo}</h2>
@@ -36,8 +36,6 @@ const mostrar = regalo.activo || import.meta.env.DEV;
     display: grid;
     gap: 2rem;
     align-items: center;
-    padding: clamp(2rem, 4vw, 3.5rem);
-    border: 1px solid color-mix(in srgb, var(--color-papel) 22%, transparent);
   }
   @media (min-width: 64rem) { .regalo-caja { grid-template-columns: auto 1fr auto; gap: 3rem; } }
   .regalo-caja :global(.regalo-corona) { width: 4rem; height: auto; color: var(--color-ceniza); }

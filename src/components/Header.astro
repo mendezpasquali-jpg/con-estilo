@@ -8,9 +8,8 @@ const pre = enInicio ? '' : '/';
 const secciones = [
   { href: `${pre}#servicios`, texto: 'Servicios' },
   { href: `${pre}#carla`, texto: 'Carla' },
-  { href: `${pre}#trabajos`, texto: 'Trabajos' },
-  { href: `${pre}#resenas`, texto: 'Reseñas' },
-  { href: `${pre}#visitanos`, texto: 'Visitanos' },
+  { href: `${pre}#preguntas`, texto: 'Preguntas' },
+  { href: `${pre}#visitanos`, texto: 'Cómo llegar' },
 ];
 ---
 <header id="header" class="header" data-estado="arriba">
@@ -50,22 +49,21 @@ const secciones = [
     </div>
 
     <nav aria-label="Secciones" class="flex-1 pt-8">
-      <ol class="menu-lista">
+      <ul class="menu-lista">
         {secciones.map((s, i) => (
           <li style={`--i:${i}`}>
             <a href={s.href} data-cerrar-menu>
-              <span class="etiqueta tabular-nums">{String(i + 1).padStart(2, '0')}</span>
               <span class="menu-texto">{s.texto}</span>
             </a>
           </li>
         ))}
-      </ol>
+      </ul>
     </nav>
 
     <div class="menu-pie grid gap-6 pb-8 text-sm">
-      <div class="grid gap-1 text-bruma">
+      <div class="grid gap-1 text-niebla">
         <p>{direccionCompleta}</p>
-        {horarioAgrupado().map((h) => <p>{h.dias}, {h.horas}</p>)}
+        {horarioAgrupado().map((h) => <p>{h.dias}, de {h.horas}</p>)}
       </div>
       <a href={enlaceWhatsApp()} class="btn w-full" target="_blank" rel="noopener">
         <Icono nombre="whatsapp" /> Pedir turno por WhatsApp
@@ -80,7 +78,7 @@ const secciones = [
     inset: 0 0 auto 0;
     z-index: 50;
     height: var(--alto-header);
-    color: var(--color-tinta);
+    color: var(--color-negro);
     transition:
       transform var(--dur-media) var(--ease-out),
       background-color var(--dur-media) var(--ease-out),
@@ -88,10 +86,10 @@ const secciones = [
   }
   .header[data-estado='fondo'],
   .header[data-estado='oculto'] {
-    background: color-mix(in srgb, var(--color-papel) 88%, transparent);
+    background: color-mix(in srgb, var(--color-blanco) 88%, transparent);
     backdrop-filter: blur(14px) saturate(1.2);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    box-shadow: 0 1px 0 var(--color-bruma);
+    box-shadow: 0 1px 0 var(--color-niebla);
   }
   .header[data-estado='oculto'] { transform: translateY(-100%); }
 
@@ -103,10 +101,8 @@ const secciones = [
     align-items: center;
     min-height: 3rem;
     font-family: var(--font-sans);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 1rem;
+    font-weight: 400;
     color: var(--color-grafito);
     text-decoration: none;
     transition: color var(--dur-rapida) var(--ease-out);
@@ -123,14 +119,14 @@ const secciones = [
     transform-origin: right;
     transition: transform var(--dur-media) var(--ease-out);
   }
-  .nav-enlace[aria-current='true'] { color: var(--color-tinta); }
+  .nav-enlace[aria-current='true'] { color: var(--color-negro); }
   .nav-enlace[aria-current='true']::after { transform: scaleX(1); }
   @media (hover: hover) and (pointer: fine) {
-    .nav-enlace:hover { color: var(--color-tinta); }
+    .nav-enlace:hover { color: var(--color-negro); }
     .nav-enlace:hover::after { transform: scaleX(1); transform-origin: left; }
   }
 
-  .btn-header { min-height: 3rem; padding-inline: 1.25rem; font-size: 0.75rem; }
+  .btn-header { min-height: 2.875rem; padding-inline: 1.25rem; }
 
   .menu-boton {
     display: inline-flex;
@@ -141,9 +137,7 @@ const secciones = [
     background: none;
     border: 0;
     color: inherit;
-    font: 500 0.75rem/1 var(--font-sans);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font: 400 1rem/1 var(--font-sans);
   }
   /* Los estilos de componente no van en capa y le ganan a las utilidades de
      Tailwind: el ocultamiento en escritorio tiene que vivir acá. */
@@ -163,8 +157,8 @@ const secciones = [
     margin: 0;
     padding: 0;
     border: 0;
-    background: var(--color-tinta);
-    color: var(--color-papel);
+    background: var(--color-negro);
+    color: var(--color-blanco);
     overscroll-behavior: contain;
   }
   .menu::backdrop { background: transparent; }
@@ -185,7 +179,7 @@ const secciones = [
     line-height: 1.05;
     letter-spacing: -0.015em;
   }
-  .menu-pie { border-top: 1px solid color-mix(in srgb, var(--color-papel) 16%, transparent); padding-top: 1.5rem; }
+  .menu-pie { border-top: 1px solid color-mix(in srgb, var(--color-blanco) 16%, transparent); padding-top: 1.5rem; }
 
   @media (prefers-reduced-motion: no-preference) {
     .menu[open] { animation: menu-entra 600ms var(--ease-out); }

@@ -1,6 +1,6 @@
 ---
 // Barra fija de turno en pantallas chicas. Aparece al dejar atrás la portada
-// y se retira cuando está a la vista el asesor, Visitanos o el pie, que ya
+// y se retira cuando está a la vista Cómo llegar o el pie, que ya
 // tienen su propio botón.
 import Icono from './Icono.astro';
 import { enlaceWhatsApp } from '../data/sitio';
@@ -8,7 +8,6 @@ import { enlaceWhatsApp } from '../data/sitio';
 <div class="barra oscuro lg:hidden" data-barra aria-hidden="true">
   <a href={enlaceWhatsApp()} class="barra-enlace" target="_blank" rel="noopener" tabindex="-1">
     <span class="flex items-center gap-3"><Icono nombre="whatsapp" class="h-5 w-5" /> Pedir turno por WhatsApp</span>
-    <Icono nombre="flecha" class="h-5 w-5" />
   </a>
 </div>
 
@@ -30,12 +29,10 @@ import { enlaceWhatsApp } from '../data/sitio';
     justify-content: space-between;
     min-height: 3.5rem;
     padding-inline: var(--margen);
-    color: var(--color-papel);
+    color: var(--color-blanco);
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-size: 1rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
     text-decoration: none;
   }
   .barra-enlace:active { background: var(--color-grafito); }
@@ -44,8 +41,8 @@ import { enlaceWhatsApp } from '../data/sitio';
 <script>
   const barra = document.querySelector<HTMLElement>('[data-barra]');
   const enlace = barra?.querySelector('a');
-  const portada = document.querySelector('.hero');
-  const destinos = [document.getElementById('asesor'), document.getElementById('visitanos'), document.querySelector('.pie')].filter(Boolean) as Element[];
+  const portada = document.querySelector('.portada');
+  const destinos = [document.getElementById('visitanos'), document.querySelector('.pie')].filter(Boolean) as Element[];
   if (barra && enlace && portada) {
     let pasoPortada = false;
     const tapados = new Set<Element>();

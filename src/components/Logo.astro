@@ -16,7 +16,7 @@ const fuentes = { vertical, horizontal, logotipo, isotipo };
 
 const svg = fuentes[variante]
   .replace(/<title>.*?<\/title>/, '')
-  .replace('fill="#151413"', 'fill="currentColor"')
+  .replace('fill="#000000"', 'fill="currentColor"')
   .replace(' role="img"', decorativo ? ' aria-hidden="true" focusable="false"' : ' role="img" aria-label="Con Estilo, peluquería unisex"')
   .replace('<svg ', `<svg class="${clase ?? ''}" `);
 ---

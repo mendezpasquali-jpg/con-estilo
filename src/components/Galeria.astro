@@ -1,38 +1,34 @@
 ---
 import { Picture, getImage } from 'astro:assets';
-import EncabezadoSeccion from './EncabezadoSeccion.astro';
 import AntesDespues from './AntesDespues.astro';
 import Icono from './Icono.astro';
 import Logo from './Logo.astro';
 import Pendiente from './Pendiente.astro';
-import { trabajos, antesDespues, filtros, pendienteGaleria } from '../data/galeria';
+import { trabajos, antesDespues, pendienteGaleria } from '../data/galeria';
 
 const dev = import.meta.env.DEV;
+// Sin fotos reales la sección no se publica: un hueco con una corona en lugar
+// de una foto hace que el sitio parezca sin terminar.
+const hayFotos = trabajos.some((t) => t.imagen);
+const mostrar = hayFotos || dev;
 // Versión grande para el visor, generada en el build.
 const grandes = await Promise.all(
   trabajos.map((t) => (t.imagen ? getImage({ src: t.imagen, width: 1600, format: 'webp' }).then((r) => r.src) : null)),
 );
 ---
-<section id="trabajos" class="seccion galeria-seccion" aria-labelledby="trabajos-titulo">
+{mostrar && (<>
+<section id="trabajos" class="galeria-seccion" aria-labelledby="trabajos-titulo">
   <div class="contenedor">
-    <EncabezadoSeccion numero="05" texto="Trabajos" />
+    <div>
+      <h2 id="trabajos-titulo" class="titulo">Trabajos</h2>
+      <p class="lead mt-5 medida">Hechos en El Tirol 625, con permiso de cada clienta.</p>
 
-    <div class="mt-12 flex flex-col gap-8 lg:mt-16 lg:flex-row lg:items-end lg:justify-between">
-      <h2 id="trabajos-titulo" class="titulo max-w-[40rem]" data-aparece>Trabajos hechos en El Tirol 625</h2>
-
-      <div class="filtros" role="group" aria-label="Filtrar trabajos" data-aparece style="--orden:1">
-        {filtros.map((f, i) => (
-          <button type="button" class="filtro" data-filtro={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
-            {f.nombre}
-          </button>
-        ))}
-      </div>
     </div>
 
     <Pendiente nota={pendienteGaleria} class="grilla-caja mt-12 lg:mt-14">
       <ul class="grilla" data-grilla>
         {trabajos.map((t, i) => (
-          <li class={`item item-${t.formato}`} data-categoria={t.filtro} data-aparece style={`--orden:${i % 4}`}>
+          <li class={`item item-${t.formato}`}>
             <button
               type="button"
               class="item-boton"
@@ -49,10 +45,6 @@ const grandes = await Promise.all(
                   {dev && <span class="item-nota">{t.pendiente}</span>}
                 </span>
               )}
-              <span class="item-pie">
-                <span>{t.titulo}</span>
-                <Icono nombre="mas" class="h-4 w-4" />
-              </span>
             </button>
           </li>
         ))}
@@ -61,7 +53,7 @@ const grandes = await Promise.all(
 
     <div class="mt-24 grid gap-14 md:grid-cols-2 md:gap-8 lg:mt-32">
       {antesDespues.map((a, i) => (
-        <div data-aparece style={`--orden:${i}`}>
+        <div>
           <AntesDespues item={a} id={`ad-${i}`} />
         </div>
       ))}
@@ -71,7 +63,7 @@ const grandes = await Promise.all(
 
 <dialog class="visor oscuro" aria-label="Trabajo ampliado" data-visor>
   <div class="visor-barra contenedor">
-    <p class="etiqueta" data-visor-contador></p>
+    <p class="nota" data-visor-contador></p>
     <button type="button" class="visor-control" data-visor-cerrar aria-label="Cerrar">
       <Icono nombre="cerrar" class="h-6 w-6" />
     </button>
@@ -89,50 +81,12 @@ const grandes = await Promise.all(
     </button>
   </div>
 </dialog>
+</>)}
 
 <style>
-  .galeria-seccion { background: var(--color-blanco); }
+  .galeria-seccion { padding-block: clamp(5rem, 12vw, 10rem); }
   .galeria-seccion :global(.grilla-caja) { container-type: inline-size; }
 
-  .filtros {
-    display: flex;
-    gap: 1.5rem;
-    margin-inline: calc(var(--margen) * -1);
-    padding-inline: var(--margen);
-    overflow-x: auto;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-  .filtros::-webkit-scrollbar { display: none; }
-  @media (min-width: 64rem) { .filtros { margin-inline: 0; padding-inline: 0; overflow: visible; } }
-  .filtro { flex: none; }
-  .filtro {
-    position: relative;
-    min-height: 3rem;
-    padding: 0;
-    background: none;
-    border: 0;
-    color: var(--color-piedra);
-    font: 500 0.8125rem/1 var(--font-sans);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    transition: color var(--dur-rapida) var(--ease-out);
-  }
-  .filtro::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.7rem;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--dur-media) var(--ease-out);
-  }
-  .filtro[aria-pressed='true'] { color: var(--color-tinta); }
-  .filtro[aria-pressed='true']::after { transform: scaleX(1); }
-  @media (hover: hover) and (pointer: fine) { .filtro:hover { color: var(--color-tinta); } }
 
   .grilla {
     --cols: 2;
@@ -158,8 +112,8 @@ const grandes = await Promise.all(
     padding: 0;
     border: 0;
     overflow: hidden;
-    background: #efece6;
-    color: var(--color-tinta);
+    background: #eeeeee;
+    color: var(--color-negro);
     text-align: left;
     cursor: zoom-in;
   }
@@ -170,10 +124,10 @@ const grandes = await Promise.all(
     inset: 0;
     display: grid;
     place-items: center;
-    background-image: repeating-linear-gradient(135deg, transparent 0 11px, rgb(21 20 19 / 0.03) 11px 12px);
+    background-image: repeating-linear-gradient(135deg, transparent 0 11px, rgb(0 0 0 / 0.03) 11px 12px);
     transition: transform 1.2s var(--ease-out);
   }
-  .item-vacio :global(.item-corona) { width: clamp(2.5rem, 18%, 4.5rem); height: auto; color: #dcd6cc; }
+  .item-vacio :global(.item-corona) { width: clamp(2.5rem, 18%, 4.5rem); height: auto; color: #d9d9d9; }
   .item-nota {
     position: absolute;
     top: 0.75rem;
@@ -182,34 +136,11 @@ const grandes = await Promise.all(
     font: 500 0.6875rem/1.4 var(--font-sans);
     color: #b4543a;
   }
-  .item-pie {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1rem 1.1rem;
-    background: var(--color-papel);
-    font-size: 0.875rem;
-    font-weight: 500;
-    transform: translateY(101%);
-    transition: transform var(--dur-media) var(--ease-out);
-  }
-  @media (hover: none) { .item-pie { transform: none; background: color-mix(in srgb, var(--color-papel) 92%, transparent); padding: 0.7rem 0.85rem; font-size: 0.8125rem; } }
   @media (hover: hover) and (pointer: fine) {
     .item-boton:hover :global(img), .item-boton:hover .item-vacio { transform: scale(1.04); }
-    .item-boton:hover .item-pie { transform: none; }
   }
   .item-boton:focus-visible { outline-offset: -2px; }
-  .item-boton:focus-visible .item-pie { transform: none; }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .item.entra { animation: entra 700ms var(--ease-out) both; }
-  }
-  @keyframes entra { from { transform: translateY(1.5rem) scale(0.98); } to { transform: none; } }
 
   /* Visor */
   .visor {
@@ -222,8 +153,8 @@ const grandes = await Promise.all(
     margin: 0;
     padding: 0;
     border: 0;
-    background: var(--color-tinta);
-    color: var(--color-papel);
+    background: var(--color-negro);
+    color: var(--color-blanco);
     overscroll-behavior: contain;
   }
   .visor[open] { display: grid; grid-template-rows: auto 1fr; }
@@ -259,7 +190,7 @@ const grandes = await Promise.all(
     color: inherit;
     transition: border-color var(--dur-rapida) var(--ease-out), transform var(--dur-rapida) var(--ease-out);
   }
-  @media (hover: hover) and (pointer: fine) { .visor-control:hover { border-color: color-mix(in srgb, var(--color-papel) 30%, transparent); } }
+  @media (hover: hover) and (pointer: fine) { .visor-control:hover { border-color: color-mix(in srgb, var(--color-blanco) 30%, transparent); } }
   .visor-control:active { transform: scale(0.94); }
   @media (max-width: 47.99rem) { .visor-nav { display: none; } .visor-escenario { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: no-preference) {
@@ -271,27 +202,11 @@ const grandes = await Promise.all(
 </style>
 
 <script>
-  // Filtros
-  const botones = [...document.querySelectorAll<HTMLButtonElement>('.filtro')];
-  const items = [...document.querySelectorAll<HTMLLIElement>('[data-grilla] .item')];
-  botones.forEach((b) =>
-    b.addEventListener('click', () => {
-      const f = b.dataset.filtro!;
-      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      items.forEach((it) => {
-        const ver = f === 'todo' || it.dataset.categoria === f;
-        it.hidden = !ver;
-        it.classList.remove('entra');
-        if (ver) {
-          void it.offsetWidth;
-          it.classList.add('entra', 'visible');
-        }
-      });
-    }),
-  );
+  // Visor. La sección puede no estar (sin fotos no se publica).
+  const visor = document.querySelector<HTMLDialogElement>('[data-visor]');
+  if (visor) iniciarVisor(visor);
 
-  // Visor
-  const visor = document.querySelector<HTMLDialogElement>('[data-visor]')!;
+  function iniciarVisor(visor: HTMLDialogElement) {
   const lienzo = visor.querySelector<HTMLElement>('[data-visor-imagen]')!;
   const titulo = visor.querySelector<HTMLElement>('[data-visor-titulo]')!;
   const contador = visor.querySelector<HTMLElement>('[data-visor-contador]')!;
@@ -316,7 +231,7 @@ const grandes = await Promise.all(
       lienzo.append(v);
     }
     titulo.textContent = b.dataset.titulo ?? '';
-    contador.textContent = `${String(actual + 1).padStart(2, '0')} / ${String(lista.length).padStart(2, '0')}`;
+    contador.textContent = `${actual + 1} de ${lista.length}`;
   }
 
   document.querySelectorAll<HTMLButtonElement>('.item-boton').forEach((b) =>
@@ -351,4 +266,5 @@ const grandes = await Promise.all(
   visor.addEventListener('click', (e) => {
     if (e.target === visor || (e.target as HTMLElement).classList.contains('visor-escenario')) visor.close();
   });
+  }
 </script>
