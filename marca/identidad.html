@@ -6,7 +6,7 @@
 <title>Con Estilo · Identidad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&family=Jost:wght@400..600&display=swap" rel="stylesheet">
 <style>
   :root {
     --tinta: #151413;
@@ -16,8 +16,8 @@
     --bruma: #DDD8D0;
     --papel: #F5F3EF;
     --blanco: #FFFFFF;
-    --serif: "Bodoni Moda", Georgia, serif;
-    --sans: "Hanken Grotesk", system-ui, sans-serif;
+    --serif: "EB Garamond", Georgia, serif;
+    --sans: "Jost", system-ui, sans-serif;
     --ease-out: cubic-bezier(.22, 1, .36, 1);
   }
   * { box-sizing: border-box; margin: 0; }
@@ -25,8 +25,8 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
   header.top { padding: 56px 0 40px; border-bottom: 1px solid var(--bruma); }
   .eyebrow { font: 500 .75rem/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--piedra); }
-  h1 { font: 500 clamp(2.5rem, 6vw, 4.5rem)/1.02 var(--serif); font-variation-settings: "opsz" 96; letter-spacing: -.01em; margin-top: 16px; }
-  h2 { font: 500 2rem/1.1 var(--serif); font-variation-settings: "opsz" 72; margin-bottom: 8px; }
+  h1 { font: 500 clamp(2.5rem, 6vw, 4.5rem)/1.02 var(--serif); letter-spacing: -.01em; margin-top: 16px; }
+  h2 { font: 500 2rem/1.1 var(--serif); margin-bottom: 8px; }
   section { padding: 72px 0; border-bottom: 1px solid var(--bruma); }
   .lead { max-width: 60ch; color: var(--grafito); margin-bottom: 40px; }
   .grid { display: grid; gap: 1px; background: var(--bruma); border: 1px solid var(--bruma); }
@@ -47,13 +47,13 @@
   .sw small { display: block; margin-top: 8px; opacity: .85; }
   /* Tipografia */
   .type { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .specimen-serif { font-family: var(--serif); font-variation-settings: "opsz" 96; font-weight: 500; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -.01em; }
+  .specimen-serif { font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -.01em; }
   .specimen-sans { font-family: var(--sans); font-weight: 500; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -.02em; }
   .meta { margin-top: 16px; color: var(--piedra); font-size: .875rem; }
   .scale > * + * { margin-top: 20px; }
-  .t-display { font: 500 3.5rem/1.02 var(--serif); font-variation-settings: "opsz" 96; letter-spacing: -.01em; }
-  .t-h2 { font: 500 2.25rem/1.1 var(--serif); font-variation-settings: "opsz" 72; }
-  .t-h3 { font: 500 1.5rem/1.2 var(--serif); font-variation-settings: "opsz" 36; }
+  .t-display { font: 500 3.5rem/1.02 var(--serif); letter-spacing: -.01em; }
+  .t-h2 { font: 500 2.25rem/1.1 var(--serif); }
+  .t-h3 { font: 500 1.5rem/1.2 var(--serif); }
   .t-body { font: 400 1.0625rem/1.65 var(--sans); max-width: 58ch; color: var(--grafito); }
   .t-label { font: 500 .75rem/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--piedra); }
   .scale .row { display: grid; grid-template-columns: 120px 1fr; align-items: baseline; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--bruma); }
@@ -79,7 +79,7 @@
   .link { font: 500 .9375rem var(--sans); color: var(--tinta); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 4px; transition: background-size .45s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) { .link:hover { background-size: 0 1px; background-position: 100% 100%; } }
   .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .rules h3 { font: 500 1.25rem/1.2 var(--serif); font-variation-settings: "opsz" 36; margin-bottom: 8px; }
+  .rules h3 { font: 500 1.25rem/1.2 var(--serif); margin-bottom: 8px; }
   .rules p, .rules li { color: var(--grafito); font-size: .9375rem; }
   .rules ul { padding-left: 18px; }
   footer { padding: 40px 0 64px; color: var(--piedra); font-size: .8125rem; }
@@ -104,7 +104,7 @@
   <section>
     <div class="wrap">
       <h2>Logo</h2>
-      <p class="lead">Tomé la corona del cartel y la redibujé con cinco puntas afiladas, valles curvos y una banda separada por una luz fina. El nombre usa una didona de moda en lugar de la letra manuscrita: a tamaño chico se lee mejor y se ve más actual. El texto está convertido a trazos, así que el SVG no depende de ninguna fuente instalada.</p>
+      <p class="lead">Tomé la corona del cartel y la redibujé con cinco puntas afiladas, valles curvos y una banda separada por una luz fina. El nombre va en Garamond en lugar de la letra manuscrita: a tamaño chico se lee mejor. El texto está convertido a trazos, así que el SVG no depende de ninguna fuente instalada.</p>
       <div class="grid g2">
         <div class="cell"><img src="logo/logo-vertical.svg" alt="Logo vertical" width="340"><span class="cap">Vertical</span></div>
         <div class="cell dark"><img src="logo/logo-vertical-negativo.svg" alt="Logo vertical en negativo" width="340"><span class="cap">Vertical · negativo</span></div>
@@ -143,15 +143,15 @@
   <section>
     <div class="wrap">
       <h2>Tipografía</h2>
-      <p class="lead">Son dos familias, las dos variables y libres, y se van a autoalojar solo con el subset latino. Bodoni Moda cambia su contraste según el tamaño (eje óptico), así que en títulos grandes los trazos finos se afinan y en tamaños chicos se engrosan para no desaparecer.</p>
+      <p class="lead">Son dos familias, las dos variables y libres, autoalojadas solo con el subset latino. EB Garamond es la versión libre de la Garamond de Taylor Taylor London y se usa también para el texto corrido. Jost, una geométrica tipo Futura, queda para etiquetas y botones.</p>
       <div class="type">
         <div>
           <div class="specimen-serif">Aa Bb</div>
-          <p class="meta"><b>Bodoni Moda</b> · títulos, nombre y citas · 400 a 600 · eje óptico 6 a 96</p>
+          <p class="meta"><b>EB Garamond</b> · títulos, nombre, citas y texto · 400 a 600</p>
         </div>
         <div>
           <div class="specimen-sans">Aa Bb</div>
-          <p class="meta"><b>Hanken Grotesk</b> · texto, navegación, botones y etiquetas · 400 a 600</p>
+          <p class="meta"><b>Jost</b> · navegación, botones y etiquetas · 400 a 600</p>
         </div>
       </div>
       <div class="scale" style="margin-top:56px">

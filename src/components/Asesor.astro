@@ -17,7 +17,7 @@ import { sitio, enlaceWhatsApp } from '../data/sitio';
         <div class="lg:sticky lg:top-[calc(var(--alto-header)+2.5rem)]">
         <h2 id="asesor-titulo" class="titulo" data-aparece>¿Qué necesita tu pelo?</h2>
         <p class="lead mt-6 max-w-[24rem]" data-aparece style="--orden:1">
-          Marcá una o más opciones. Te decimos qué consultar y el mensaje para Carla sale escrito.
+          Marcá lo que buscás y te armamos el mensaje para Carla.
         </p>
         </div>
       </div>
@@ -31,7 +31,7 @@ import { sitio, enlaceWhatsApp } from '../data/sitio';
           data-categorias={JSON.stringify(categoriaDe)}
         >
           <fieldset>
-            <legend class="etiqueta">Lo que te pasa o lo que buscás</legend>
+            <legend class="etiqueta">Podés marcar más de una</legend>
             <div class="opciones mt-5">
               {necesidades.map((n, i) => (
                 <button type="button" class="opcion" aria-pressed="false" data-id={n.id} data-aparece style={`--orden:${i % 4}`}>
@@ -44,13 +44,13 @@ import { sitio, enlaceWhatsApp } from '../data/sitio';
 
           <div class="resultado" aria-live="polite">
             <div class="resultado-vacio" data-vacio>
-              <p class="text-piedra">Todavía no marcaste nada. También podés escribir directamente.</p>
+              <p class="text-piedra">Si preferís, escribile directo.</p>
             </div>
             <div class="resultado-lleno" data-lleno hidden>
-              <p class="etiqueta">Te conviene consultar por</p>
+              <p class="etiqueta">Para consultar</p>
               <ul class="sugeridos mt-4" data-sugeridos></ul>
               <p class="consejo mt-5" data-consejo hidden>
-                Si es color o tratamiento, sumá al mensaje una foto de tu pelo con luz natural. Si tenés una foto del look que te gusta, mandala también.
+                Si es color o tratamiento, mandale una foto de tu pelo con luz de día. Si tenés una foto del look que te gusta, también.
               </p>
             </div>
 
@@ -60,7 +60,7 @@ import { sitio, enlaceWhatsApp } from '../data/sitio';
             </div>
 
             <a href={enlaceWhatsApp()} class="btn mt-7 w-full sm:w-auto" target="_blank" rel="noopener" data-enviar>
-              <Icono nombre="whatsapp" /> Enviar por WhatsApp
+              <Icono nombre="whatsapp" /> Mandar por WhatsApp
             </a>
           </div>
         </div>
@@ -148,7 +148,6 @@ import { sitio, enlaceWhatsApp } from '../data/sitio';
   .mensaje-texto {
     max-width: 38rem;
     font-family: var(--font-serif);
-    font-variation-settings: 'opsz' 18;
     font-weight: 450;
     font-size: clamp(1.25rem, 1.8vw, 1.5rem);
     line-height: 1.3;

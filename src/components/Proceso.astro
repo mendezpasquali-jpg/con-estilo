@@ -8,7 +8,7 @@ import { proceso } from '../data/contenido';
     <EncabezadoSeccion numero="04" texto="Cómo es un turno" />
 
     <div class="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-8">
-      <h2 id="proceso-titulo" class="titulo lg:col-span-6" data-aparece>Primero se mira el pelo, después se decide</h2>
+      <h2 id="proceso-titulo" class="titulo lg:col-span-6" data-aparece>{proceso.titulo}</h2>
     </div>
 
     <Pendiente nota={proceso.pendiente} class="mt-14 lg:mt-20">
@@ -33,7 +33,6 @@ import { proceso } from '../data/contenido';
   .paso-numero {
     display: block;
     font-family: var(--font-serif);
-    font-variation-settings: 'opsz' 24;
     font-weight: 450;
     font-size: clamp(3.5rem, 6vw, 5rem);
     line-height: 0.9;

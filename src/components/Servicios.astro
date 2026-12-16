@@ -14,7 +14,7 @@ import { consultaServicio, enlaceWhatsApp } from '../data/sitio';
         <div class="lg:sticky lg:top-[calc(var(--alto-header)+2.5rem)]">
           <h2 id="servicios-titulo" class="titulo" data-aparece>Corte, color y tratamientos</h2>
           <p class="lead mt-6 max-w-[26rem]" data-aparece style="--orden:1">
-            Los precios se consultan por WhatsApp: dependen del largo, la cantidad de pelo y el servicio. Tocá cualquier servicio y el mensaje sale escrito.
+            Los precios van por WhatsApp porque cambian según el largo y la cantidad de pelo. Tocá un servicio y se abre el chat con la consulta escrita.
           </p>
           <a href={enlaceWhatsApp('Hola Carla, quería consultar precios.')} class="btn btn-contorno mt-9" target="_blank" rel="noopener" data-aparece style="--orden:2">
             Consultar precios <Icono nombre="flecha" />
@@ -74,15 +74,16 @@ import { consultaServicio, enlaceWhatsApp } from '../data/sitio';
   }
   .servicio-nombre {
     font-weight: 500;
-    font-size: 1.0625rem;
+    font-size: 1.3125rem;
+    line-height: 1.25;
     transition: transform var(--dur-media) var(--ease-out);
   }
   .servicio-detalle {
     grid-column: 1 / -1;
     grid-row: 2;
     color: var(--color-piedra);
-    font-size: 0.9688rem;
-    line-height: 1.55;
+    font-size: 1.0938rem;
+    line-height: 1.5;
   }
   @media (min-width: 48rem) {
     .servicio-detalle { grid-column: 2; grid-row: 1; }
@@ -98,6 +99,7 @@ import { consultaServicio, enlaceWhatsApp } from '../data/sitio';
   }
   @media (min-width: 48rem) { .servicio-accion { grid-column: 3; } }
   .servicio-consultar {
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.16em;

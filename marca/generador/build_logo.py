@@ -7,20 +7,20 @@ from text2path import text2path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
-BODONI = os.path.join(HERE, "fonts", "BodoniModa.ttf")
-HANKEN = os.path.join(HERE, "fonts", "HankenGrotesk.ttf")
+GARAMOND = os.path.join(HERE, "fonts", "EBGaramond.ttf")
+JOST = os.path.join(HERE, "fonts", "Jost.ttf")
 INK = "#151413"
 
 # Corona: cinco puntas, la central mas alta, valles concavos y una banda
-# fina separada por una luz, que repite el contraste grueso/fino de la didona.
+# fina separada por una luz.
 CROWN = {
     "d": "M2 64L2 30Q14 74 26 13Q38 74 50 0Q62 74 74 13Q86 74 98 30L98 64Z"
          "M2 70H98V73.5H2Z",
     "bbox": (2, 0, 98, 73.5),
 }
 
-WORD = text2path(BODONI, "Con Estilo", 100, {"opsz": 48, "wght": 500}, 0.0)
-TAG = text2path(HANKEN, "PELUQUERÍA UNISEX", 22, {"wght": 500}, 0.32)
+WORD = text2path(GARAMOND, "Con Estilo", 100, {"wght": 500}, -0.005)
+TAG = text2path(JOST, "PELUQUERÍA UNISEX", 22, {"wght": 450}, 0.34)
 
 
 def fmt(v):

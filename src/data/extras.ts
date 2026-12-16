@@ -12,7 +12,7 @@ export const regalo = {
   activo: false,
   titulo: 'Regalá un turno',
   texto:
-    'Un corte, un color o un tratamiento para alguien que quieras. Escribile a Carla, elegís el servicio y coordinan cómo entregarlo.',
+    'Un corte, un color o un tratamiento para otra persona. Se arregla por WhatsApp.',
   mensaje: 'Hola Carla, quería regalar un turno.',
   pendiente: 'Confirmar si Carla quiere ofrecer turnos de regalo y cómo los entrega (tarjeta impresa, mensaje, etc.).',
 };

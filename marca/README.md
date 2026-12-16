@@ -23,8 +23,8 @@ Cualquier cambio de forma o de proporción se hace en `generador/build_logo.py`,
 cd marca/generador
 python -m venv venv && ./venv/Scripts/pip install -r requirements.txt
 mkdir fonts
-curl -L -o fonts/BodoniModa.ttf "https://github.com/google/fonts/raw/main/ofl/bodonimoda/BodoniModa%5Bopsz,wght%5D.ttf"
-curl -L -o fonts/HankenGrotesk.ttf "https://github.com/google/fonts/raw/main/ofl/hankengrotesk/HankenGrotesk%5Bwght%5D.ttf"
+curl -L -o fonts/EBGaramond.ttf "https://github.com/google/fonts/raw/main/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf"
+curl -L -o fonts/Jost.ttf "https://github.com/google/fonts/raw/main/ofl/jost/Jost%5Bwght%5D.ttf"
 ./venv/Scripts/python build_logo.py ../logo
 cd ../logo && for f in isotipo logotipo logo-vertical logo-horizontal; do sed 's/fill="#151413"/fill="#F5F3EF"/' $f.svg > $f-negativo.svg; done
 ```
@@ -43,7 +43,9 @@ cd ../logo && for f in isotipo logotipo logo-vertical logo-horizontal; do sed 's
 
 ## Tipografías
 
-- **Bodoni Moda** (variable, peso 400 a 600, eje óptico 6 a 96): títulos, nombre y citas.
-- **Hanken Grotesk** (variable, peso 400 a 600): texto, navegación, botones y etiquetas.
+Cambiadas el 2026-12-16, tomadas de los sitios de salones que se usaron de referencia:
 
-En el sitio se autoalojan con el subset latino. No se suma una tercera familia.
+- **EB Garamond** (variable, peso 400 a 800): títulos, logo y también el texto corrido. Es la versión libre de la Garamond que usa Taylor Taylor London.
+- **Jost** (variable, peso 400 a 600): solo etiquetas, navegación y botones, en mayúsculas espaciadas. Es la versión libre de Futura (Andy LeCompte), de la misma familia que Brandon Grotesque (Duck & Dry) y Gotham (Taylor Taylor).
+
+Antes eran Bodoni Moda y Hanken Grotesk. En el sitio se autoalojan con el subset latino. No se suma una tercera familia.

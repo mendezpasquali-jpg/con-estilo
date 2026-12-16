@@ -17,6 +17,7 @@ import { sitio, enlaceWhatsApp } from '../data/sitio';
             <span class="linea"><span class="hero-linea" style={`--d:${i + 1}`}>{linea} </span></span>
           ))}
         </p>
+        <p class="firma hero-in" style="--d:3">{portada.firma}</p>
 
         <Pendiente nota={portada.pendiente} class="mt-8 max-w-[34rem] md:mt-10">
           <p class="lead hero-in" style="--d:3">{portada.bajada}</p>
@@ -75,6 +76,16 @@ import { sitio, enlaceWhatsApp } from '../data/sitio';
   }
   .linea { display: block; overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
   .hero-linea { display: inline-block; }
+  .firma {
+    margin-top: 1.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-piedra);
+  }
+  .firma::before { content: ''; display: inline-block; width: 2.5rem; height: 1px; margin-right: 0.9rem; vertical-align: middle; background: currentColor; }
 
   .hero-foto :global(.foto) { clip-path: inset(0); }
   .hero-foto figcaption { margin-top: calc(1rem + clamp(0.75rem, 1.6vw, 1.25rem)); }
