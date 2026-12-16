@@ -5,25 +5,22 @@ import FotoLocal from '../components/FotoLocal.astro';
 import Turno from '../components/Turno.astro';
 import Servicios from '../components/Servicios.astro';
 import Carla from '../components/Carla.astro';
-import Marcas from '../components/Marcas.astro';
 import Galeria from '../components/Galeria.astro';
-import Preguntas from '../components/Preguntas.astro';
-import Regalo from '../components/Regalo.astro';
 import Visitanos from '../components/Visitanos.astro';
+import { schemaNegocio } from '../lib/schema';
+
+const base = Astro.site!;
 ---
 <Base
   titulo="Con Estilo · Peluquería unisex en Parque Horizonte, Córdoba"
   descripcion="Peluquería unisex en El Tirol 625, Parque Horizonte, Córdoba. Corte, color, balayage, tratamientos capilares y peinados para eventos. Turnos por WhatsApp."
-  schema
+  schemas={[schemaNegocio(base)]}
 >
   <Hero />
   <FotoLocal />
   <Turno />
-  <Servicios />
-  <Carla />
-  <Marcas />
-  <Galeria />
-  <Preguntas />
-  <Regalo />
-  <Visitanos />
+  <Servicios modo="inicio" />
+  <Carla modo="inicio" />
+  <Galeria modo="inicio" />
+  <Visitanos modo="inicio" />
 </Base>

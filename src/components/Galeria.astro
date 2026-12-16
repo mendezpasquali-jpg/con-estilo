@@ -6,27 +6,35 @@ import Logo from './Logo.astro';
 import Pendiente from './Pendiente.astro';
 import { trabajos, antesDespues, pendienteGaleria } from '../data/galeria';
 
+interface Props { modo: 'inicio' | 'pagina' }
+const { modo } = Astro.props;
 const dev = import.meta.env.DEV;
+// En el inicio, una muestra; en /trabajos, todo y los antes y después.
+const lista = modo === 'inicio' ? trabajos.slice(0, 4) : trabajos;
 // Se publica siempre: mientras no haya fotos, cada recuadro muestra la corona
 // en el lugar de la foto (decisión de la clienta, 2026-12-16).
 const mostrar = true;
 // Versión grande para el visor, generada en el build.
 const grandes = await Promise.all(
-  trabajos.map((t) => (t.imagen ? getImage({ src: t.imagen, width: 1600, format: 'webp' }).then((r) => r.src) : null)),
+  lista.map((t) => (t.imagen ? getImage({ src: t.imagen, width: 1600, format: 'webp' }).then((r) => r.src) : null)),
 );
 ---
 {mostrar && (<>
-<section id="trabajos" class="galeria-seccion" aria-labelledby="trabajos-titulo">
+<section id="trabajos" class:list={['galeria-seccion', modo]} aria-labelledby={modo === 'inicio' ? 'trabajos-titulo' : undefined} aria-label={modo === 'pagina' ? 'Trabajos' : undefined}>
   <div class="contenedor">
-    <div>
-      <h2 id="trabajos-titulo" class="titulo">Trabajos</h2>
-      <p class="lead mt-5 medida">Hechos en El Tirol 625, con permiso de cada clienta.</p>
-
-    </div>
+    {modo === 'inicio' && (
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <h2 id="trabajos-titulo" class="titulo">Trabajos</h2>
+          <p class="lead mt-5 medida">Hechos en El Tirol 625, con permiso de cada clienta.</p>
+        </div>
+        <a href="/trabajos" class="enlace">Ver todos los trabajos</a>
+      </div>
+    )}
 
     <Pendiente nota={pendienteGaleria} class="grilla-caja mt-12 lg:mt-14">
       <ul class="grilla" data-grilla>
-        {trabajos.map((t, i) => (
+        {lista.map((t, i) => (
           <li class={`item item-${t.formato}`}>
             <button
               type="button"
@@ -50,13 +58,18 @@ const grandes = await Promise.all(
       </ul>
     </Pendiente>
 
-    <div class="mt-24 grid gap-14 md:grid-cols-2 md:gap-8 lg:mt-32">
-      {antesDespues.map((a, i) => (
-        <div>
-          <AntesDespues item={a} id={`ad-${i}`} />
+    {modo === 'pagina' && (
+      <div class="mt-24 lg:mt-32">
+        <h2 class="subtitulo">Antes y después</h2>
+        <div class="mt-10 grid gap-14 md:grid-cols-2 md:gap-8">
+          {antesDespues.map((a, i) => (
+            <div>
+              <AntesDespues item={a} id={`ad-${i}`} />
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
+      </div>
+    )}
   </div>
 </section>
 
@@ -84,6 +97,7 @@ const grandes = await Promise.all(
 
 <style>
   .galeria-seccion { padding-block: clamp(5rem, 12vw, 10rem); background: var(--color-claro); }
+  .galeria-seccion.pagina { padding-top: 0; background: none; }
   .galeria-seccion :global(.grilla-caja) { container-type: inline-size; }
 
 

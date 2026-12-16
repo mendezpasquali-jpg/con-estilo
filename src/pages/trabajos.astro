@@ -1,0 +1,18 @@
+---
+// Galería completa (el "Producciones" de MALA).
+import Base from '../layouts/Base.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import Galeria from '../components/Galeria.astro';
+import { schemaMigas } from '../lib/schema';
+
+const base = Astro.site!;
+const migas: [string, string][] = [['Trabajos', '/trabajos']];
+---
+<Base
+  titulo="Trabajos: balayage, cortes y peinados en Parque Horizonte, Córdoba · Con Estilo"
+  descripcion="Trabajos de color, cortes, tratamientos y peinados hechos en Con Estilo, El Tirol 625, Parque Horizonte, Córdoba."
+  schemas={[schemaMigas(base, migas)]}
+>
+  <CabeceraPagina titulo="Trabajos" bajada="Hechos en El Tirol 625, con permiso de cada clienta. Tocá una foto para verla en grande." migas={migas} />
+  <Galeria modo="pagina" />
+</Base>

@@ -9,12 +9,14 @@ import { sobreCarla } from '../data/contenido';
 import { resenas, pendienteResenas } from '../data/resenas';
 import { sitio } from '../data/sitio';
 
+interface Props { modo: 'inicio' | 'pagina' }
+const { modo } = Astro.props;
 const dev = import.meta.env.DEV;
 const foto = undefined; // PENDIENTE: importar el retrato de Carla desde src/assets
 const conFoto = true;
 const puntaje = String(sitio.google.puntaje).replace('.', ',');
 ---
-<section id="carla" class="carla" aria-labelledby="carla-titulo">
+<section id="carla" class="carla" aria-labelledby={modo === 'inicio' ? 'carla-titulo' : 'resenas-titulo'}>
   <div class="contenedor carla-grilla">
     <div class="carla-presenta">
       {conFoto && (
@@ -22,8 +24,8 @@ const puntaje = String(sitio.google.puntaje).replace('.', ',');
           <Foto imagen={foto} proporcion="3 / 4" falta="Retrato de Carla en el local, vertical" class="espejo" sizes="(min-width: 64rem) 30vw, 100vw" />
         </div>
       )}
-      <h2 id="carla-titulo" class="titulo">{sobreCarla.titulo}</h2>
-      <p class="lead mt-6 medida">{sobreCarla.texto}</p>
+      {modo === 'inicio' && <h2 id="carla-titulo" class="titulo">{sobreCarla.titulo}</h2>}
+      <p class:list={['lead medida', modo === 'inicio' && 'mt-6']}>{sobreCarla.texto}</p>
       {dev && (
         <Pendiente nota={sobreCarla.pendiente} class="mt-8 medida">
           <div class="grid gap-3 text-gris">
@@ -31,9 +33,11 @@ const puntaje = String(sitio.google.puntaje).replace('.', ',');
           </div>
         </Pendiente>
       )}
+      {modo === 'inicio' && <a href="/carla" class="enlace mt-8 inline-block">Conocé a Carla</a>}
     </div>
 
     <div class="carla-resenas">
+      {modo === 'pagina' && <h2 id="resenas-titulo" class="subtitulo mb-10">Lo que dicen sus clientas</h2>}
       <Pendiente nota={pendienteResenas}>
         <ul class="resenas">
           {resenas.map((r) => (
@@ -56,6 +60,7 @@ const puntaje = String(sitio.google.puntaje).replace('.', ',');
 
 <style>
   .carla { padding-block: clamp(5rem, 12vw, 10rem); }
+  .carla:where([aria-labelledby='resenas-titulo']) { padding-top: 0; }
   .carla-grilla { display: grid; gap: 4rem; }
   @media (min-width: 64rem) {
     .carla-grilla { grid-template-columns: 5fr 7fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }

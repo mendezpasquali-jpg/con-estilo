@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import Visitanos from '../components/Visitanos.astro';
+import { schemaMigas, schemaNegocio } from '../lib/schema';
+
+const base = Astro.site!;
+const migas: [string, string][] = [['Cómo llegar', '/como-llegar']];
+---
+<Base
+  titulo="Cómo llegar a Con Estilo · El Tirol 625, Parque Horizonte, Córdoba"
+  descripcion="Dirección, mapa y horarios de Con Estilo, peluquería unisex en El Tirol 625, Parque Horizonte, Córdoba. Martes a sábado, con turno."
+  schemas={[schemaNegocio(base), schemaMigas(base, migas)]}
+>
+  <CabeceraPagina titulo="Cómo llegar" migas={migas} />
+  <Visitanos modo="pagina" />
+</Base>

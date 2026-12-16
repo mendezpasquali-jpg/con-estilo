@@ -27,6 +27,16 @@ const anio = new Date().getFullYear();
         <a href={sitio.telefono.enlace} class="enlace">{sitio.telefono.visible}</a><br />
         <a href={sitio.google.ficha} class="enlace" target="_blank" rel="noopener">Ficha en Google</a>
       </p>
+
+      <nav aria-label="Páginas del sitio">
+        <ul class="grid gap-1">
+          <li><a href="/servicios" class="enlace">Servicios</a></li>
+          <li><a href="/carla" class="enlace">Carla</a></li>
+          <li><a href="/trabajos" class="enlace">Trabajos</a></li>
+          <li><a href="/turnos" class="enlace">Turnos</a></li>
+          <li><a href="/como-llegar" class="enlace">Cómo llegar</a></li>
+        </ul>
+      </nav>
     </div>
 
     <div class="pie-base nota">
@@ -40,7 +50,7 @@ const anio = new Date().getFullYear();
   .pie { padding-top: clamp(4.5rem, 9vw, 7rem); font-size: 1.0625rem; }
   .pie-grilla { display: grid; gap: 2.5rem; align-items: start; }
   @media (min-width: 48rem) { .pie-grilla { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 64rem) { .pie-grilla { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+  @media (min-width: 64rem) { .pie-grilla { grid-template-columns: 1.3fr 1fr 1fr 0.8fr 0.8fr; } }
   .pie :global(.pie-logo) { width: 11rem; height: auto; color: var(--color-hueso); }
   .pie-base {
     display: flex;

@@ -1,0 +1,82 @@
+---
+// Turnos: cómo pedirlo, cómo venir y las reglas (idea tomada de la política de
+// reservas de MALA, en versión de una peluquera que trabaja sola).
+import Base from '../layouts/Base.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import Turno from '../components/Turno.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Regalo from '../components/Regalo.astro';
+import Pendiente from '../components/Pendiente.astro';
+import { paginaTurnos, preguntas, pendientePreguntas } from '../data/contenido';
+import { schemaMigas, schemaPreguntas } from '../lib/schema';
+
+const base = Astro.site!;
+const migas: [string, string][] = [['Turnos', '/turnos']];
+const dev = import.meta.env.DEV;
+const { pasos, antesDeVenir, reglas } = paginaTurnos;
+---
+<Base
+  titulo="Turnos por WhatsApp · Con Estilo, peluquería en Parque Horizonte, Córdoba"
+  descripcion="Cómo pedir turno en Con Estilo, qué tener en cuenta antes de venir y las preguntas más comunes. Turnos por WhatsApp, de martes a sábado."
+  schemas={[schemaMigas(base, migas), schemaPreguntas(base, '/turnos', preguntas)]}
+>
+  <CabeceraPagina titulo="Turnos" bajada="Los turnos se piden por WhatsApp, de martes a sábado." migas={migas} />
+
+  <Turno />
+
+  <section class="bloque" aria-labelledby="como-titulo">
+    <div class="contenedor grilla">
+      <div>
+        <h2 id="como-titulo" class="titulo">Cómo es el turno</h2>
+        <ol class="pasos mt-10">
+          {pasos.map((p, i) => (
+            <li>
+              <span class="paso-numero" aria-hidden="true">{i + 1}</span>
+              <p>{p}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div>
+        <h2 class="titulo">Antes de venir</h2>
+        <Pendiente nota={paginaTurnos.pendienteAntes} class="mt-10">
+          <dl class="antes">
+            {antesDeVenir.map((a) => (
+              <div>
+                <dt class="subtitulo">{a.titulo}</dt>
+                <dd class="mt-2 text-grafito">{a.texto}</dd>
+              </div>
+            ))}
+          </dl>
+        </Pendiente>
+      </div>
+    </div>
+
+    {(reglas.length > 0 || dev) && (
+      <div class="contenedor mt-20">
+        <h2 class="titulo">Reglas del turno</h2>
+        <Pendiente nota={paginaTurnos.pendienteReglas} class="mt-8 medida">
+          <ul class="grid gap-3">
+            {(reglas.length ? reglas : ['Tolerancia de llegada', 'Hasta cuándo cancelar o cambiar el turno', 'Seña para color o eventos']).map((r) => (
+              <li>{r}</li>
+            ))}
+          </ul>
+        </Pendiente>
+      </div>
+    )}
+  </section>
+
+  <Preguntas titulo="Preguntas" lista={preguntas} pendiente={pendientePreguntas} />
+  <Regalo />
+</Base>
+
+<style>
+  .bloque { padding-block: clamp(5rem, 11vw, 9rem); }
+  .grilla { display: grid; gap: 4.5rem; }
+  @media (min-width: 64rem) { .grilla { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 7rem); } }
+  .pasos { display: grid; gap: 2rem; max-width: 32rem; }
+  .pasos li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; align-items: baseline; }
+  .paso-numero { font-size: 2rem; line-height: 1; font-variant-numeric: lining-nums; }
+  .antes { display: grid; gap: 1.75rem; max-width: 34rem; }
+</style>

@@ -2,8 +2,9 @@
 // Botón flotante de WhatsApp, en el verde de WhatsApp: el único color del
 // sitio. Un tono más profundo que el oficial (#25D366) para que el ícono
 // blanco llegue al contraste mínimo (3,1:1).
-// Aparece al dejar atrás la portada y se retira mientras está a la vista la
-// sección para pedir turno, que ya tiene su propio botón.
+// En el inicio aparece al dejar atrás la portada; en las demás páginas, al
+// bajar un poco. Se retira mientras está a la vista la sección para pedir
+// turno, que ya tiene su propio botón.
 import Icono from './Icono.astro';
 import { enlaceWhatsApp } from '../data/sitio';
 ---
@@ -47,7 +48,7 @@ import { enlaceWhatsApp } from '../data/sitio';
   const boton = document.querySelector<HTMLElement>('[data-wa-flotante]');
   const portada = document.querySelector('.portada');
   const turno = document.getElementById('turno');
-  if (boton && portada) {
+  if (boton) {
     let pasoPortada = false;
     let turnoVisible = false;
     const pintar = () => {
@@ -56,10 +57,19 @@ import { enlaceWhatsApp } from '../data/sitio';
       boton.tabIndex = ver ? 0 : -1;
       boton.setAttribute('aria-hidden', String(!ver));
     };
-    new IntersectionObserver(([e]) => {
-      pasoPortada = !e.isIntersecting && e.boundingClientRect.top < 0;
-      pintar();
-    }).observe(portada);
+    if (portada) {
+      new IntersectionObserver(([e]) => {
+        pasoPortada = !e.isIntersecting && e.boundingClientRect.top < 0;
+        pintar();
+      }).observe(portada);
+    } else {
+      const medir = () => {
+        pasoPortada = window.scrollY > 240;
+        pintar();
+      };
+      window.addEventListener('scroll', medir, { passive: true });
+      medir();
+    }
     if (turno) {
       new IntersectionObserver(([e]) => {
         turnoVisible = e.isIntersecting;

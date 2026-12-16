@@ -3,14 +3,16 @@ import Logo from './Logo.astro';
 import Icono from './Icono.astro';
 import { sitio, enlaceWhatsApp, horarioAgrupado, direccionCompleta } from '../data/sitio';
 
-const enInicio = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
-const pre = enInicio ? '' : '/';
+// Ruta actual sin ".html" (build.format 'file') para marcar la página activa.
+const ruta = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
 const secciones = [
-  { href: `${pre}#servicios`, texto: 'Servicios' },
-  { href: `${pre}#carla`, texto: 'Carla' },
-  { href: `${pre}#preguntas`, texto: 'Preguntas' },
-  { href: `${pre}#visitanos`, texto: 'Cómo llegar' },
+  { href: '/servicios', texto: 'Servicios' },
+  { href: '/carla', texto: 'Carla' },
+  { href: '/trabajos', texto: 'Trabajos' },
+  { href: '/turnos', texto: 'Turnos' },
+  { href: '/como-llegar', texto: 'Cómo llegar' },
 ];
+const activa = (href: string) => ruta === href || ruta.startsWith(`${href}/`);
 ---
 <header id="header" class="header" data-estado="arriba">
   <div class="contenedor flex h-full items-center justify-between gap-6">
@@ -21,13 +23,13 @@ const secciones = [
     <nav aria-label="Principal" class="hidden lg:block">
       <ul class="flex items-center gap-9">
         {secciones.map((s) => (
-          <li><a href={s.href} class="nav-enlace">{s.texto}</a></li>
+          <li><a href={s.href} class="nav-enlace" aria-current={activa(s.href) ? 'page' : undefined}>{s.texto}</a></li>
         ))}
       </ul>
     </nav>
 
     <div class="flex items-center gap-3">
-      <a href={`${pre}#turno`} class="btn btn-header hidden sm:inline-flex">
+      <a href="/turnos" class="btn btn-header hidden sm:inline-flex">
         Pedir turno
       </a>
       <button type="button" class="menu-boton lg:hidden" aria-haspopup="dialog" aria-controls="menu-movil" data-abrir-menu>
@@ -52,7 +54,7 @@ const secciones = [
       <ul class="menu-lista">
         {secciones.map((s, i) => (
           <li style={`--i:${i}`}>
-            <a href={s.href} data-cerrar-menu>
+            <a href={s.href} data-cerrar-menu aria-current={activa(s.href) ? 'page' : undefined}>
               <span class="menu-texto">{s.texto}</span>
             </a>
           </li>
@@ -119,8 +121,8 @@ const secciones = [
     transform-origin: right;
     transition: transform var(--dur-media) var(--ease-out);
   }
-  .nav-enlace[aria-current='true'] { color: var(--color-carbon); }
-  .nav-enlace[aria-current='true']::after { transform: scaleX(1); }
+  .nav-enlace[aria-current='page'] { color: var(--color-carbon); }
+  .nav-enlace[aria-current='page']::after { transform: scaleX(1); }
   @media (hover: hover) and (pointer: fine) {
     .nav-enlace:hover { color: var(--color-carbon); }
     .nav-enlace:hover::after { transform: scaleX(1); transform-origin: left; }
@@ -221,26 +223,6 @@ const secciones = [
   // El header vuelve a aparecer si algo dentro recibe foco con el teclado.
   header.addEventListener('focusin', () => (header.dataset.estado = window.scrollY > 24 ? 'fondo' : 'arriba'));
 
-  // Sección activa en la navegación.
-  const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.nav-enlace')];
-  const porId = new Map(enlaces.map((a) => [a.hash.slice(1), a]));
-  const secciones = [...porId.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-  if (secciones.length) {
-    const io = new IntersectionObserver(
-      (entradas) => {
-        for (const e of entradas) {
-          const a = porId.get(e.target.id);
-          if (!a) continue;
-          if (e.isIntersecting) {
-            enlaces.forEach((x) => x.removeAttribute('aria-current'));
-            a.setAttribute('aria-current', 'true');
-          }
-        }
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    secciones.forEach((s) => io.observe(s));
-  }
 
   // Menú móvil con <dialog>: foco atrapado y Escape nativos.
   const menu = document.getElementById('menu-movil') as HTMLDialogElement;

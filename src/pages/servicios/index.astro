@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import CabeceraPagina from '../../components/CabeceraPagina.astro';
+import Servicios from '../../components/Servicios.astro';
+import { schemaMigas } from '../../lib/schema';
+
+const base = Astro.site!;
+const migas: [string, string][] = [['Servicios', '/servicios']];
+---
+<Base
+  titulo="Servicios de peluquería en Parque Horizonte, Córdoba · Con Estilo"
+  descripcion="Cortes de dama y caballero, balayage y color, tratamientos y peinados para eventos en El Tirol 625, Parque Horizonte, Córdoba. Precios por WhatsApp."
+  schemas={[schemaMigas(base, migas)]}
+>
+  <CabeceraPagina
+    titulo="Servicios"
+    bajada="Cortes, color, tratamientos y peinados. Los precios se consultan por WhatsApp porque cambian según el largo y la cantidad de pelo: tocá un servicio y se abre el chat con la consulta escrita."
+    migas={migas}
+  />
+  <Servicios modo="carta" />
+</Base>

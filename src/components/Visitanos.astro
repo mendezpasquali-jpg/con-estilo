@@ -3,11 +3,17 @@
 // cuando la sección se acerca a la pantalla (loading="lazy").
 import Icono from './Icono.astro';
 import EstadoAbierto from './EstadoAbierto.astro';
+import Pendiente from './Pendiente.astro';
+import { comoLlegar } from '../data/contenido';
 import { sitio, horarioSemanal } from '../data/sitio';
 
+interface Props { modo: 'inicio' | 'pagina' }
+const { modo } = Astro.props;
+const dev = import.meta.env.DEV;
 const semana = horarioSemanal();
+const referencias = comoLlegar.referencias;
 ---
-<section id="visitanos" class="donde" aria-labelledby="visitanos-titulo">
+<section id="visitanos" class:list={['donde', modo]} aria-labelledby="visitanos-titulo">
   <div class="contenedor">
     <div class="donde-grilla">
       <div>
@@ -19,6 +25,15 @@ const semana = horarioSemanal();
           <a href={sitio.google.comoLlegar} class="btn" target="_blank" rel="noopener">Cómo llegar</a>
           <a href={sitio.telefono.enlace} class="btn btn-claro"><Icono nombre="telefono" /> {sitio.telefono.visible}</a>
         </div>
+        {modo === 'pagina' && (referencias.length > 0 || dev) && (
+          <Pendiente nota={comoLlegar.pendiente} class="mt-12 medida">
+            <h3 class="subtitulo">Referencias</h3>
+            <ul class="mt-4 grid gap-2">
+              {(referencias.length ? referencias : ['Entre qué calles queda', 'Una esquina o un lugar conocido cerca', 'Qué colectivos pasan']).map((r) => <li>{r}</li>)}
+            </ul>
+          </Pendiente>
+        )}
+        {modo === 'inicio' && <a href="/como-llegar" class="enlace mt-8 inline-block">Más indicaciones para llegar</a>}
       </div>
 
       <div>
@@ -52,6 +67,7 @@ const semana = horarioSemanal();
 
 <style>
   .donde { padding-block: clamp(5rem, 12vw, 10rem); }
+  .donde.pagina { padding-top: 0; }
   .donde-grilla { display: grid; gap: 3.5rem; }
   @media (min-width: 64rem) { .donde-grilla { grid-template-columns: 7fr 5fr; gap: clamp(3rem, 7vw, 7rem); } }
 
