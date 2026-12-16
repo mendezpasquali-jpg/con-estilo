@@ -12,9 +12,10 @@ Leer primero [BRIEF.md](BRIEF.md) (datos confirmados y pendientes) y [marca/READ
 - No marcar AggregateRating ni Review en el JSON-LD (reseñas propias de un negocio local: Google no las admite).
 
 ## Marca
-- Paleta del local: blanco y negro puros, grises neutros (`src/styles/global.css`). Nada de crema ni de negros tintados.
+- Paleta suave del local: carbón, piedra y hueso (`src/styles/global.css`). Nada de crema amarillento.
+- Un solo color: el verde del botón flotante de WhatsApp. Sin resaltados de color, itálicas ni palabras en otro tono dentro de un texto.
 - Dos familias: EB Garamond (títulos y texto) y Jost (botones, navegación y notas chicas). Nada más.
-- Esquinas rectas, salvo el "espejo" (arco) para fotos de personas.
+- Esquinas rectas, salvo el "espejo" (arco) para fotos de personas y el botón redondo de WhatsApp.
 - Texto visible: sin rayas largas (em-dash), sin emojis, sin frases infladas, sin itálicas decorativas en títulos. Voseo.
 - El logo se cambia en `marca/generador/build_logo.py`, nunca a mano en los SVG. Después: `npm run imagenes`.
 
@@ -27,7 +28,7 @@ Fuentes: guía `frontend-design` de Anthropic (sep. 2026), Paralect y Falia. Rev
 - Número grande con etiqueta chica (tipo "4,7 en Google" gigante).
 - Animaciones de aparición en cada sección al hacer scroll; efecto hover en cada tarjeta o fila.
 - Movimiento que no dice nada: cintas que corren, puntos que laten, cursores que parpadean.
-- Huecos en lugar de fotos en el sitio publicado: sin foto real, la sección no se publica o se diseña sin foto.
+- (Excepción decidida por la clienta, 2026-12-16: los recuadros con la corona donde irán las fotos se publican igual.)
 - Una sola palabra destacada en el título con otro color o itálica.
 - "No es X, es Y", enumeraciones de a tres por costumbre, frases redondas tipo eslogan.
 

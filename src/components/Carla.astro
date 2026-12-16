@@ -2,7 +2,7 @@
 // Quién atiende y qué dicen sus clientas. Las reseñas van acá, al lado de la
 // persona, y no en una sección aparte con un número grande.
 // La foto va en un marco con forma de espejo de peluquería. Mientras no haya
-// foto real, en el sitio publicado la sección queda solo con texto.
+// foto real se muestra el recuadro con la corona.
 import Foto from './Foto.astro';
 import Pendiente from './Pendiente.astro';
 import { sobreCarla } from '../data/contenido';
@@ -11,7 +11,7 @@ import { sitio } from '../data/sitio';
 
 const dev = import.meta.env.DEV;
 const foto = undefined; // PENDIENTE: importar el retrato de Carla desde src/assets
-const conFoto = Boolean(foto) || dev;
+const conFoto = true;
 const puntaje = String(sitio.google.puntaje).replace('.', ',');
 ---
 <section id="carla" class="carla" aria-labelledby="carla-titulo">

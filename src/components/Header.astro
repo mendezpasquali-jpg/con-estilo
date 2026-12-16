@@ -27,7 +27,7 @@ const secciones = [
     </nav>
 
     <div class="flex items-center gap-3">
-      <a href={enlaceWhatsApp()} class="btn btn-header hidden sm:inline-flex" target="_blank" rel="noopener">
+      <a href={`${pre}#turno`} class="btn btn-header hidden sm:inline-flex">
         Pedir turno
       </a>
       <button type="button" class="menu-boton lg:hidden" aria-haspopup="dialog" aria-controls="menu-movil" data-abrir-menu>
@@ -61,7 +61,7 @@ const secciones = [
     </nav>
 
     <div class="menu-pie grid gap-6 pb-8 text-sm">
-      <div class="grid gap-1 text-niebla">
+      <div class="grid gap-1 text-piedra">
         <p>{direccionCompleta}</p>
         {horarioAgrupado().map((h) => <p>{h.dias}, de {h.horas}</p>)}
       </div>
@@ -78,7 +78,7 @@ const secciones = [
     inset: 0 0 auto 0;
     z-index: 50;
     height: var(--alto-header);
-    color: var(--color-negro);
+    color: var(--color-carbon);
     transition:
       transform var(--dur-media) var(--ease-out),
       background-color var(--dur-media) var(--ease-out),
@@ -86,10 +86,10 @@ const secciones = [
   }
   .header[data-estado='fondo'],
   .header[data-estado='oculto'] {
-    background: color-mix(in srgb, var(--color-blanco) 88%, transparent);
+    background: color-mix(in srgb, var(--color-hueso) 88%, transparent);
     backdrop-filter: blur(14px) saturate(1.2);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    box-shadow: 0 1px 0 var(--color-niebla);
+    box-shadow: 0 1px 0 var(--color-piedra);
   }
   .header[data-estado='oculto'] { transform: translateY(-100%); }
 
@@ -119,10 +119,10 @@ const secciones = [
     transform-origin: right;
     transition: transform var(--dur-media) var(--ease-out);
   }
-  .nav-enlace[aria-current='true'] { color: var(--color-negro); }
+  .nav-enlace[aria-current='true'] { color: var(--color-carbon); }
   .nav-enlace[aria-current='true']::after { transform: scaleX(1); }
   @media (hover: hover) and (pointer: fine) {
-    .nav-enlace:hover { color: var(--color-negro); }
+    .nav-enlace:hover { color: var(--color-carbon); }
     .nav-enlace:hover::after { transform: scaleX(1); transform-origin: left; }
   }
 
@@ -157,8 +157,8 @@ const secciones = [
     margin: 0;
     padding: 0;
     border: 0;
-    background: var(--color-negro);
-    color: var(--color-blanco);
+    background: var(--color-carbon);
+    color: var(--color-hueso);
     overscroll-behavior: contain;
   }
   .menu::backdrop { background: transparent; }
@@ -179,7 +179,7 @@ const secciones = [
     line-height: 1.05;
     letter-spacing: -0.015em;
   }
-  .menu-pie { border-top: 1px solid color-mix(in srgb, var(--color-blanco) 16%, transparent); padding-top: 1.5rem; }
+  .menu-pie { border-top: 1px solid color-mix(in srgb, var(--color-hueso) 16%, transparent); padding-top: 1.5rem; }
 
   @media (prefers-reduced-motion: no-preference) {
     .menu[open] { animation: menu-entra 600ms var(--ease-out); }

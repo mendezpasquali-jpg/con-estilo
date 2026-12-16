@@ -36,18 +36,20 @@
   descent-override: 39%;
 }
 
-/* Paleta del local: paredes blancas, muebles negros. Grises neutros, sin
-   tinte cálido: el crema con serif es la señal número uno de sitio hecho
-   con IA. Ver CLAUDE.md, "Señales a evitar". */
+/* Paleta del local, en tonos suaves: carbón en lugar de negro y hueso en
+   lugar de blanco, con una piedra intermedia para alternar secciones. Sin
+   crema (la señal número uno de sitio hecho con IA) y sin acentos de color:
+   el único color es el verde del botón de WhatsApp. Ver CLAUDE.md. */
 @theme {
   --color-*: initial;
-  --color-negro: #000000;
-  --color-grafito: #2b2b2b;
-  --color-gris: #666666;
-  --color-ceniza: #a6a6a6;
-  --color-niebla: #e8e8e8;
-  --color-humo: #f4f4f4;
-  --color-blanco: #ffffff;
+  --color-carbon: #262524;
+  --color-grafito: #3a3836;
+  --color-gris: #65625e;
+  --color-ceniza: #aaa7a2;
+  --color-piedra: #e3e1dc;
+  --color-hueso: #f3f2ef;
+  --color-claro: #fbfbf9;
+  --color-whatsapp: #1fa855;
 
   --font-*: initial;
   --font-serif: "EB Garamond", "Garamond Respaldo", Georgia, serif;
@@ -81,8 +83,8 @@
     html { scroll-behavior: smooth; }
   }
   body {
-    background: var(--color-blanco);
-    color: var(--color-negro);
+    background: var(--color-hueso);
+    color: var(--color-carbon);
     font-family: var(--font-serif);
     font-size: 1.1875rem;
     line-height: 1.6;
@@ -93,7 +95,7 @@
     -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
   }
-  ::selection { background: var(--color-negro); color: var(--color-blanco); }
+  ::selection { background: var(--color-carbon); color: var(--color-hueso); }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   h1, h2, h3, h4 { font-weight: inherit; text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -145,9 +147,9 @@
     gap: 0.7rem;
     min-height: 3.25rem;
     padding: 0 1.6rem;
-    border: 1px solid var(--color-negro);
-    background: var(--color-negro);
-    color: var(--color-blanco);
+    border: 1px solid var(--color-carbon);
+    background: var(--color-carbon);
+    color: var(--color-hueso);
     font-family: var(--font-sans);
     font-size: 1rem;
     font-weight: 500;
@@ -157,14 +159,14 @@
   }
   .btn svg { width: 1.2rem; height: 1.2rem; flex: none; }
   .btn:active { transform: scale(0.98); }
-  .btn-claro { background: transparent; color: var(--color-negro); }
-  .oscuro .btn { background: var(--color-blanco); color: var(--color-negro); border-color: var(--color-blanco); }
-  .oscuro .btn-claro { background: transparent; color: var(--color-blanco); }
+  .btn-claro { background: transparent; color: var(--color-carbon); }
+  .oscuro .btn { background: var(--color-hueso); color: var(--color-carbon); border-color: var(--color-hueso); }
+  .oscuro .btn-claro { background: transparent; color: var(--color-hueso); }
   @media (hover: hover) and (pointer: fine) {
     .btn:hover { background: var(--color-grafito); border-color: var(--color-grafito); }
-    .btn-claro:hover { background: var(--color-negro); color: var(--color-blanco); border-color: var(--color-negro); }
-    .oscuro .btn:hover { background: var(--color-niebla); border-color: var(--color-niebla); }
-    .oscuro .btn-claro:hover { background: var(--color-blanco); color: var(--color-negro); }
+    .btn-claro:hover { background: var(--color-carbon); color: var(--color-hueso); border-color: var(--color-carbon); }
+    .oscuro .btn:hover { background: var(--color-piedra); border-color: var(--color-piedra); }
+    .oscuro .btn-claro:hover { background: var(--color-hueso); color: var(--color-carbon); }
   }
 
   /* Enlace: subrayado fino que se engrosa al pasar el mouse. */
@@ -176,7 +178,7 @@
   }
   @media (hover: hover) and (pointer: fine) { .enlace:hover { text-decoration-thickness: 2px; } }
 
-  .oscuro { background: var(--color-negro); color: var(--color-blanco); }
+  .oscuro { background: var(--color-carbon); color: var(--color-hueso); }
 
   /* Espejo: la forma de los espejos del local, para las fotos de personas. */
   .espejo { border-radius: 999px 999px 0 0 / 38% 38% 0 0; overflow: hidden; }

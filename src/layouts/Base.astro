@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import BarraTurno from '../components/BarraTurno.astro';
+import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
 import { schemaNegocio } from '../lib/schema';
 import { sitio } from '../data/sitio';
 
@@ -10,9 +10,9 @@ interface Props {
   titulo: string;
   descripcion: string;
   schema?: boolean;
-  barraTurno?: boolean;
+  flotante?: boolean;
 }
-const { titulo, descripcion, schema = false, barraTurno = true } = Astro.props;
+const { titulo, descripcion, schema = false, flotante = true } = Astro.props;
 
 const base = Astro.site!;
 // Con build.format 'file' la ruta llega como "/index.html" o "/privacidad.html":
@@ -40,7 +40,7 @@ const dev = import.meta.env.DEV;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#F3F2EF" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
@@ -66,13 +66,13 @@ const dev = import.meta.env.DEV;
     </script>
   </head>
   <body>
-    <a href="#contenido" class="sr-only-focusable fixed left-4 top-4 z-[60] bg-negro px-4 py-3 text-blanco">Saltar al contenido</a>
+    <a href="#contenido" class="sr-only-focusable fixed left-4 top-4 z-[60] bg-carbon px-4 py-3 text-hueso">Saltar al contenido</a>
     <Header />
     <main id="contenido">
       <slot />
     </main>
     <Footer />
-    {barraTurno && <BarraTurno />}
+    {flotante && <WhatsAppFlotante />}
 
     {
       dev && (

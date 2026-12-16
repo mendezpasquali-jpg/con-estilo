@@ -31,18 +31,19 @@ cd ../logo && for f in isotipo logotipo logo-vertical logo-horizontal; do sed 's
 
 ## Paleta
 
-Cambiada el 2026-12-16 a blanco y negro puros, como el local (paredes blancas, muebles negros). El fondo crema
-anterior era la señal más reconocible de sitio hecho con IA.
+Cambiada el 2026-12-16: los colores del local (blanco y negro) en tonos suaves, sin crema amarillento, que es la
+señal más reconocible de sitio hecho con IA. El único color es el verde del botón de WhatsApp.
 
 | Token | HEX | Uso |
 |---|---|---|
-| Negro | `#000000` | Texto, botones, la carta de servicios y el pie |
-| Grafito | `#2B2B2B` | Hover de botones, texto de respuestas |
-| Gris | `#666666` | Texto secundario sobre blanco (5,7:1) |
-| Ceniza | `#A6A6A6` | Texto secundario sobre negro (8,6:1) |
-| Niebla | `#E8E8E8` | Bordes de las opciones |
-| Humo | `#F4F4F4` | Fondo de la sección de preguntas |
-| Blanco | `#FFFFFF` | Fondo general |
+| Carbón | `#262524` | Texto, botones, la carta de servicios y el pie |
+| Grafito | `#3A3836` | Hover de botones, texto de respuestas |
+| Gris | `#65625E` | Texto secundario (5,4:1 sobre hueso) |
+| Ceniza | `#AAA7A2` | Texto secundario sobre carbón (6,4:1) |
+| Piedra | `#E3E1DC` | Fondo de "Pedile turno" y de preguntas |
+| Hueso | `#F3F2EF` | Fondo general |
+| Claro | `#FBFBF9` | Fondo de la galería |
+| WhatsApp | `#1FA855` | Solo el botón flotante. Un tono más profundo que el oficial para que el ícono blanco se lea (3,1:1) |
 
 ## Tipografías
 

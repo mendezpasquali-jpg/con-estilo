@@ -1,189 +1,75 @@
 ---
-// Portada: el mensaje de WhatsApp a Carla, en grande, que se completa con lo
-// que la persona toca. Es lo más propio de esta peluquería (los turnos se
-// piden así) y es el único lugar del sitio con movimiento propio.
-// Sin JS queda el mensaje genérico y el botón funciona igual.
-import Icono from './Icono.astro';
+// Portada: qué es, dónde queda y quién atiende, en la primera línea. Al
+// costado, los datos que alguien busca antes de ir: dirección, si hoy
+// atiende, teléfono y la nota en Google. El mensaje a Carla viene después.
 import Pendiente from './Pendiente.astro';
 import EstadoAbierto from './EstadoAbierto.astro';
 import { portada } from '../data/contenido';
-import { necesidades } from '../data/asesor';
-import { sitio, enlaceWhatsApp } from '../data/sitio';
+import { sitio } from '../data/sitio';
+
+const puntaje = String(sitio.google.puntaje).replace('.', ',');
 ---
-<section class="portada" aria-labelledby="portada-h1" data-composer data-numero={sitio.whatsapp.numero}>
-  <div class="contenedor">
-    <div class="intro">
-      <h1 id="portada-h1" class="lead">{portada.h1}</h1>
-      <Pendiente nota={portada.pendiente} class="medida">
-        <p class="nota mt-1">{portada.bajada}</p>
+<section class="portada" aria-labelledby="portada-h1">
+  <div class="contenedor portada-grilla">
+    <div>
+      <h1 id="portada-h1" class="portada-titulo">
+        <span class="renglon"><span class="entra">{portada.h1}</span></span>
+      </h1>
+      <Pendiente nota={portada.pendiente} class="mt-8 max-w-[36rem]">
+        <p class="lead entra" style="--d:1">{portada.bajada}</p>
       </Pendiente>
-    </div>
-
-    <p class="mensaje" aria-live="polite">
-      <span class="renglon"><span class="entra" style="--d:0">Hola Carla, <span data-saludo>¿cómo estás?</span></span></span>
-      <span class="renglon"><span class="entra" style="--d:1">Quería <span class="pedido" data-pedido><span class="vacio">pedir un turno</span></span>.</span></span>
-    </p>
-
-    <div class="opciones entra" style="--d:2" role="group" aria-label="Qué te querés hacer">
-      {necesidades.map((n) => (
-        <button type="button" class="opcion" aria-pressed="false" data-id={n.id} data-frase={n.frase} data-foto={n.pideFoto ? '1' : undefined}>
-          {n.texto}
-        </button>
-      ))}
-    </div>
-
-    <div class="accion entra" style="--d:3">
-      <a href={enlaceWhatsApp()} class="btn" target="_blank" rel="noopener" data-enviar>
-        <Icono nombre="whatsapp" /> Mandarle el mensaje a Carla
-      </a>
-      <div class="accion-notas">
-        <EstadoAbierto class="nota" />
-        <p class="nota" data-consejo hidden>Si es color o un tratamiento, mandale también una foto de tu pelo con luz de día.</p>
+      <div class="entra mt-10 flex flex-wrap items-center gap-x-7 gap-y-3" style="--d:2">
+        <a href="#turno" class="btn">Pedir turno</a>
+        <a href="#servicios" class="enlace">Ver los servicios</a>
       </div>
     </div>
+
+    <dl class="datos entra" style="--d:3">
+      <div>
+        <dt class="nota">Dónde</dt>
+        <dd><a href={sitio.google.comoLlegar} class="enlace" target="_blank" rel="noopener">{sitio.direccion.calle}, {sitio.direccion.barrio}</a></dd>
+      </div>
+      <div>
+        <dt class="nota">Hoy</dt>
+        <dd><EstadoAbierto /></dd>
+      </div>
+      <div>
+        <dt class="nota">Teléfono y WhatsApp</dt>
+        <dd><a href={sitio.telefono.enlace} class="enlace">{sitio.telefono.visible}</a></dd>
+      </div>
+      <div>
+        <dt class="nota">En Google</dt>
+        <dd><a href={sitio.google.ficha} class="enlace" target="_blank" rel="noopener">{puntaje} de 5, con {sitio.google.opiniones} opiniones</a></dd>
+      </div>
+    </dl>
   </div>
 </section>
 
 <style>
   .portada {
-    padding-top: calc(var(--alto-header) + clamp(2.5rem, 7vh, 5rem));
+    padding-top: calc(var(--alto-header) + clamp(3rem, 9vh, 7rem));
     padding-bottom: clamp(4rem, 10vh, 7rem);
   }
-  .intro { max-width: 40rem; }
-  .intro h1 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.35; }
+  .portada-grilla { display: grid; gap: 3.5rem; align-items: end; }
+  @media (min-width: 64rem) { .portada-grilla { grid-template-columns: 8fr 4fr; gap: clamp(3rem, 6vw, 6rem); } }
 
-  .mensaje {
-    margin-top: clamp(2.5rem, 6vh, 4.5rem);
-    max-width: 20ch;
-    font-size: clamp(2.75rem, 7.4vw, 7.75rem);
-    line-height: 1.02;
+  .portada-titulo {
+    max-width: 17ch;
+    font-size: clamp(3rem, 6.4vw, 6.75rem);
+    line-height: 0.98;
     letter-spacing: -0.02em;
-    font-variant-numeric: lining-nums;
   }
-  .renglon { display: block; }
-  .pedido :global(.vacio),
-  .pedido :global(.asoma) { color: var(--color-gris); }
-  .pedido :global(.frase) {
-    display: inline;
-    text-decoration: underline;
-    text-decoration-thickness: 0.04em;
-    text-underline-offset: 0.12em;
-  }
+  .datos { display: grid; gap: 1.25rem; font-variant-numeric: lining-nums; }
+  .datos dd { margin-top: 0.15rem; }
+  .datos dd :global(.estado) { margin: 0; }
 
-  .opciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: clamp(2rem, 4vh, 3rem);
-    max-width: 64rem;
-  }
-  .opcion {
-    min-height: 2.875rem;
-    padding: 0 1.1rem;
-    border: 1px solid var(--color-niebla);
-    background: var(--color-blanco);
-    color: var(--color-negro);
-    font: 400 1rem/1 var(--font-sans);
-    transition: background-color var(--dur-rapida) var(--ease-out), color var(--dur-rapida) var(--ease-out), border-color var(--dur-rapida) var(--ease-out), transform var(--dur-rapida) var(--ease-out);
-  }
-  .opcion[aria-pressed='true'] { background: var(--color-negro); border-color: var(--color-negro); color: var(--color-blanco); }
-  @media (hover: hover) and (pointer: fine) { .opcion:hover { border-color: var(--color-negro); } }
-  .opcion:active { transform: scale(0.97); }
-
-  .accion {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.75rem;
-    margin-top: 1.5rem;
-  }
-  .accion-notas { display: grid; gap: 0.25rem; }
-
-  /* Un solo momento de entrada, al cargar. Nada arranca invisible. */
+  /* El único momento de entrada del sitio, al cargar. Nada arranca invisible. */
   @media (prefers-reduced-motion: no-preference) {
-    .renglon { overflow: clip; padding-bottom: 0.1em; margin-bottom: -0.1em; }
-    .renglon .entra { display: inline-block; }
-    .entra { animation: sube 900ms var(--ease-out) both; animation-delay: calc(var(--d) * 90ms + 80ms); }
-    .renglon .entra { animation-name: asoma; }
-    .pedido :global(.nueva) { animation: aparece 420ms var(--ease-out) both; }
-    .pedido :global(.asoma) { animation: aparece 260ms var(--ease-out) both; }
+    .renglon { display: block; overflow: clip; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+    .renglon .entra { display: inline-block; animation-name: asoma; }
+    .entra { animation: sube 900ms var(--ease-out) both; animation-delay: calc(var(--d, 0) * 100ms + 80ms); }
+    .renglon .entra { animation: asoma 1100ms var(--ease-out) both; }
   }
-  @keyframes asoma { from { transform: translateY(55%); } }
+  @keyframes asoma { from { transform: translateY(40%); } }
   @keyframes sube { from { transform: translateY(0.75rem); } }
-  @keyframes aparece { from { opacity: 0; transform: translateY(0.2em); } }
 </style>
-
-<script>
-  const raiz = document.querySelector<HTMLElement>('[data-composer]');
-  if (raiz) {
-    const numero = raiz.dataset.numero!;
-    const saludoEl = raiz.querySelector<HTMLElement>('[data-saludo]')!;
-    const pedidoEl = raiz.querySelector<HTMLElement>('[data-pedido]')!;
-    const enviar = raiz.querySelector<HTMLAnchorElement>('[data-enviar]')!;
-    const consejo = raiz.querySelector<HTMLElement>('[data-consejo]')!;
-    const botones = [...raiz.querySelectorAll<HTMLButtonElement>('.opcion')];
-    const elegidos: HTMLButtonElement[] = [];
-
-    // Saludo según la hora de Córdoba, como se escribe por WhatsApp.
-    const hora = Number(
-      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Cordoba', hour: 'numeric', hourCycle: 'h23' }).format(new Date()),
-    );
-    const saludo = hora >= 5 && hora < 13 ? 'buen día' : hora < 20 && hora >= 13 ? 'buenas tardes' : 'buenas noches';
-    saludoEl.textContent = `${saludo}.`;
-
-    const unir = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}`);
-
-    function pintar(nueva?: string, asoma?: string) {
-      const frases = elegidos.map((b) => b.dataset.frase!);
-      pedidoEl.replaceChildren();
-      if (asoma) {
-        // Vista previa al apoyarse sobre una opción: se ve en gris cómo quedaría.
-        const todas = [...frases, asoma];
-        todas.forEach((f, i) => {
-          if (i > 0) pedidoEl.append(i === todas.length - 1 ? ' y ' : ', ');
-          const s = document.createElement('span');
-          s.className = f === asoma ? 'asoma' : 'frase';
-          s.textContent = f;
-          pedidoEl.append(s);
-        });
-        return;
-      }
-      if (!frases.length) {
-        const v = document.createElement('span');
-        v.className = 'vacio';
-        v.textContent = 'pedir un turno';
-        pedidoEl.append(v);
-      } else {
-        frases.forEach((f, i) => {
-          if (i > 0) pedidoEl.append(i === frases.length - 1 ? ' y ' : ', ');
-          const s = document.createElement('span');
-          s.className = f === nueva ? 'frase nueva' : 'frase';
-          s.textContent = f;
-          pedidoEl.append(s);
-        });
-      }
-      consejo.hidden = !elegidos.some((b) => b.dataset.foto);
-      const texto = `Hola Carla, ${saludo}. Quería ${frases.length ? unir(frases) : 'pedir un turno'}. ¿Qué día tenés lugar?`;
-      enviar.href = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
-    }
-
-    botones.forEach((b) =>
-      b.addEventListener('click', () => {
-        const activo = b.getAttribute('aria-pressed') === 'true';
-        b.setAttribute('aria-pressed', String(!activo));
-        if (activo) elegidos.splice(elegidos.indexOf(b), 1);
-        else elegidos.push(b);
-        pintar(activo ? undefined : b.dataset.frase);
-      }),
-    );
-    // Solo con mouse: en pantallas táctiles el hover queda pegado.
-    const fino = matchMedia('(hover: hover) and (pointer: fine)');
-    botones.forEach((b) => {
-      b.addEventListener('pointerenter', () => {
-        if (fino.matches && b.getAttribute('aria-pressed') !== 'true') pintar(undefined, b.dataset.frase);
-      });
-      b.addEventListener('pointerleave', () => fino.matches && pintar());
-    });
-    pintar();
-  }
-</script>

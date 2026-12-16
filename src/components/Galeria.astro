@@ -7,10 +7,9 @@ import Pendiente from './Pendiente.astro';
 import { trabajos, antesDespues, pendienteGaleria } from '../data/galeria';
 
 const dev = import.meta.env.DEV;
-// Sin fotos reales la sección no se publica: un hueco con una corona en lugar
-// de una foto hace que el sitio parezca sin terminar.
-const hayFotos = trabajos.some((t) => t.imagen);
-const mostrar = hayFotos || dev;
+// Se publica siempre: mientras no haya fotos, cada recuadro muestra la corona
+// en el lugar de la foto (decisión de la clienta, 2026-12-16).
+const mostrar = true;
 // Versión grande para el visor, generada en el build.
 const grandes = await Promise.all(
   trabajos.map((t) => (t.imagen ? getImage({ src: t.imagen, width: 1600, format: 'webp' }).then((r) => r.src) : null)),
@@ -84,7 +83,7 @@ const grandes = await Promise.all(
 </>)}
 
 <style>
-  .galeria-seccion { padding-block: clamp(5rem, 12vw, 10rem); }
+  .galeria-seccion { padding-block: clamp(5rem, 12vw, 10rem); background: var(--color-claro); }
   .galeria-seccion :global(.grilla-caja) { container-type: inline-size; }
 
 
@@ -112,8 +111,8 @@ const grandes = await Promise.all(
     padding: 0;
     border: 0;
     overflow: hidden;
-    background: #eeeeee;
-    color: var(--color-negro);
+    background: #e6e4df;
+    color: var(--color-carbon);
     text-align: left;
     cursor: zoom-in;
   }
@@ -127,7 +126,7 @@ const grandes = await Promise.all(
     background-image: repeating-linear-gradient(135deg, transparent 0 11px, rgb(0 0 0 / 0.03) 11px 12px);
     transition: transform 1.2s var(--ease-out);
   }
-  .item-vacio :global(.item-corona) { width: clamp(2.5rem, 18%, 4.5rem); height: auto; color: #d9d9d9; }
+  .item-vacio :global(.item-corona) { width: clamp(2.5rem, 18%, 4.5rem); height: auto; color: #cfccc6; }
   .item-nota {
     position: absolute;
     top: 0.75rem;
@@ -153,8 +152,8 @@ const grandes = await Promise.all(
     margin: 0;
     padding: 0;
     border: 0;
-    background: var(--color-negro);
-    color: var(--color-blanco);
+    background: var(--color-carbon);
+    color: var(--color-hueso);
     overscroll-behavior: contain;
   }
   .visor[open] { display: grid; grid-template-rows: auto 1fr; }
@@ -190,7 +189,7 @@ const grandes = await Promise.all(
     color: inherit;
     transition: border-color var(--dur-rapida) var(--ease-out), transform var(--dur-rapida) var(--ease-out);
   }
-  @media (hover: hover) and (pointer: fine) { .visor-control:hover { border-color: color-mix(in srgb, var(--color-blanco) 30%, transparent); } }
+  @media (hover: hover) and (pointer: fine) { .visor-control:hover { border-color: color-mix(in srgb, var(--color-hueso) 30%, transparent); } }
   .visor-control:active { transform: scale(0.94); }
   @media (max-width: 47.99rem) { .visor-nav { display: none; } .visor-escenario { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: no-preference) {

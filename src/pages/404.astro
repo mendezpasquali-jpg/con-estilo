@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { enlaceWhatsApp } from '../data/sitio';
 ---
-<Base titulo="Página no encontrada · Con Estilo" descripcion="La página que buscabas no existe." barraTurno={false}>
+<Base titulo="Página no encontrada · Con Estilo" descripcion="La página que buscabas no existe." flotante={false}>
   <section class="contenedor flex min-h-[100svh] flex-col justify-center py-32">
-    <Logo variante="isotipo" class="h-auto w-16 text-niebla" decorativo />
+    <Logo variante="isotipo" class="h-auto w-16 text-piedra" decorativo />
     <p class="nota mt-10">Error 404</p>
     <h1 class="titulo mt-6 max-w-[16ch]">Esta página se cortó de más.</h1>
     <p class="lead mt-8 max-w-[34rem]">No la encontramos. Puede que el enlace esté mal escrito o que la página ya no exista. Mientras tanto:</p>
@@ -24,7 +24,7 @@ import { enlaceWhatsApp } from '../data/sitio';
     align-items: center;
     gap: 1rem;
     min-height: 3rem;
-    color: var(--color-negro);
+    color: var(--color-carbon);
     font-weight: 500;
     text-decoration: none;
   }

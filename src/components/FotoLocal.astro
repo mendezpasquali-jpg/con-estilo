@@ -1,0 +1,22 @@
+---
+// Foto ancha del local, entre la portada y el pedido de turno. Mientras no
+// haya foto se muestra el recuadro con la corona.
+import Foto from './Foto.astro';
+
+const foto = undefined; // PENDIENTE: importar la foto del local desde src/assets
+---
+<div class="contenedor foto-local">
+  <Foto
+    imagen={foto}
+    alt="El local de Con Estilo en El Tirol 625"
+    proporcion="21 / 9"
+    falta="Foto del local por dentro: el sillón, el espejo y la luz de la vidriera. Horizontal"
+    sizes="(min-width: 80rem) 80rem, 100vw"
+    anchos={[640, 1024, 1600, 2200]}
+  />
+</div>
+
+<style>
+  .foto-local { padding-bottom: clamp(4rem, 9vw, 7rem); }
+  @media (max-width: 47.99rem) { .foto-local :global(.foto) { aspect-ratio: 4 / 3 !important; } }
+</style>

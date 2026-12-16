@@ -2,10 +2,16 @@
 import { sitio, horarioAgrupado, direccionCompleta } from './sitio';
 
 export const portada = {
-  // H1 con la búsqueda local, escrito como una oración y no como etiqueta.
-  h1: `Peluquería unisex en ${sitio.direccion.barrio}, ${sitio.direccion.ciudad}.`,
-  bajada: 'Atiende Carla, con turno. Tocá lo que te querés hacer y el mensaje sale escrito.',
-  pendiente: 'Confirmar con Carla la bajada y las opciones del mensaje.',
+  // Primera línea: qué es y dónde (es también el H1 para la búsqueda local).
+  h1: `Corte, color y peinado en ${sitio.direccion.barrio}.`,
+  bajada: `Con Estilo es la peluquería de Carla, en ${sitio.direccion.calle}, ${sitio.direccion.ciudad}. Atiende a mujeres y hombres, con turno, de martes a sábado.`,
+  pendiente: 'Confirmar con Carla el título y la presentación.',
+};
+
+export const turno = {
+  titulo: 'Pedile turno a Carla',
+  bajada: 'Tocá lo que te querés hacer y el mensaje sale escrito. Lo mandás por WhatsApp.',
+  pendiente: 'Confirmar con Carla las opciones del mensaje y cómo las nombra.',
 };
 
 export const sobreCarla = {
