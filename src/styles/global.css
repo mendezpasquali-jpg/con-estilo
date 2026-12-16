@@ -253,6 +253,22 @@
 
   .oscuro { background: var(--color-tinta); color: var(--color-papel); }
 
+  /* Marco desplazado: un filete de 1 px corrido detrás de la foto. El color
+     sale de currentColor del contenedor. */
+  .marco { position: relative; isolation: isolate; color: var(--color-piedra); }
+  .oscuro .marco { color: #4a4642; }
+  .marco::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid currentColor;
+    /* Hacia abajo y a la izquierda: hacia la derecha sobresaldría del margen. */
+    --d: clamp(0.75rem, 1.6vw, 1.25rem);
+    transform: translate(calc(var(--d) * -1), var(--d));
+    pointer-events: none;
+  }
+
   /* Encabezado de sección: número, etiqueta y filete que se dibuja. */
   .encabezado-seccion { display: flex; align-items: center; gap: 1rem; }
   .encabezado-seccion .linea {
@@ -274,6 +290,9 @@
     transition-delay: calc(var(--orden, 0) * 90ms);
   }
   .js [data-aparece].visible { transform: none; }
+
+  .js .marco[data-aparece]::before { transition: transform 1.4s var(--ease-out) 250ms; }
+  .js .marco[data-aparece]:not(.visible)::before { transform: none; }
 
   .js .encabezado-seccion .linea { transform: scaleX(0); transition: transform 1.2s var(--ease-out) 150ms; }
   .js .encabezado-seccion.visible .linea { transform: scaleX(1); }

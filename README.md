@@ -26,6 +26,8 @@ src/
     contenido.ts   Textos de portada, proceso, Carla y preguntas frecuentes
     resenas.ts     Reseñas citadas de Google
     galeria.ts     Trabajos y antes/después
+    asesor.ts      Opciones del asesor "¿Qué necesita tu pelo?" y qué servicio sugiere cada una
+    extras.ts      Marcas y turnos de regalo (se publican solo cuando la clienta los confirma)
   components/    Una sección por archivo (Hero, Servicios, SobreCarla, …)
   layouts/       Base.astro: SEO, Open Graph, JSON-LD, header y footer
   lib/schema.ts  Datos estructurados schema.org (HairSalon, WebSite, FAQPage)

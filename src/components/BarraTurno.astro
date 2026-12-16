@@ -1,6 +1,6 @@
 ---
 // Barra fija de turno en pantallas chicas. Aparece al dejar atrás la portada
-// y se retira cuando está a la vista la sección Visitanos o el pie, que ya
+// y se retira cuando está a la vista el asesor, Visitanos o el pie, que ya
 // tienen su propio botón.
 import Icono from './Icono.astro';
 import { enlaceWhatsApp } from '../data/sitio';
@@ -44,7 +44,7 @@ import { enlaceWhatsApp } from '../data/sitio';
   const barra = document.querySelector<HTMLElement>('[data-barra]');
   const enlace = barra?.querySelector('a');
   const portada = document.querySelector('.hero');
-  const destinos = [document.getElementById('visitanos'), document.querySelector('.pie')].filter(Boolean) as Element[];
+  const destinos = [document.getElementById('asesor'), document.getElementById('visitanos'), document.querySelector('.pie')].filter(Boolean) as Element[];
   if (barra && enlace && portada) {
     let pasoPortada = false;
     const tapados = new Set<Element>();

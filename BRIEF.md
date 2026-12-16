@@ -39,6 +39,12 @@ El detalle, con archivo y línea, sale de `npm run pendientes`. En `npm run dev`
 - [ ] Frase principal y bajada de la portada
 - [ ] Los 4 pasos de "Cómo es un turno" (sobre todo pedir foto antes del turno)
 - [ ] Qué reseñas citar: Google muestra solo tres con nombre sin iniciar sesión
+- [ ] Asesor "¿Qué necesita tu pelo?": qué servicio recomienda Carla para cada caso (`src/data/asesor.ts`)
+
+**Decisiones de la clienta (hoy no se publican):**
+- [ ] Marcas de productos con las que trabaja (`marcas` en `src/data/extras.ts`): con al menos una, aparece el bloque "Trabaja con"
+- [ ] ¿Ofrece turnos de regalo? (`regalo.activo` en `src/data/extras.ts`)
+- [ ] ¿Publicar precios "desde"? Todos los sitios de salones mejor armados los muestran; hoy se consultan por WhatsApp
 
 **Más adelante:**
 - [ ] Instagram, si lo abre
