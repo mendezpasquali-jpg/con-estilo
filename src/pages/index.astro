@@ -1,26 +1,130 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import FotoLocal from '../components/FotoLocal.astro';
-import Turno from '../components/Turno.astro';
-import Servicios from '../components/Servicios.astro';
-import Carla from '../components/Carla.astro';
-import Galeria from '../components/Galeria.astro';
-import Visitanos from '../components/Visitanos.astro';
+import Foto from '../components/Foto.astro';
+import Falta from '../components/Falta.astro';
+import Horario from '../components/Horario.astro';
+import Mapa from '../components/Mapa.astro';
+import Icono from '../components/Icono.astro';
+import { categorias } from '../data/servicios';
+import { local, carla, trabajos } from '../data/fotos';
+import { sitio, enlaceWhatsApp } from '../data/sitio';
 import { schemaNegocio } from '../lib/schema';
 
 const base = Astro.site!;
+const [destacada, ...resto] = categorias;
 ---
 <Base
-  titulo="Con Estilo · Peluquería unisex en Parque Horizonte, Córdoba"
-  descripcion="Peluquería unisex en El Tirol 625, Parque Horizonte, Córdoba. Corte, color, balayage, tratamientos capilares y peinados para eventos. Turnos por WhatsApp."
+  titulo="Con Estilo · Peluquería en Parque Horizonte, Córdoba"
+  descripcion="Peluquería en El Tirol 625, Parque Horizonte, Córdoba. Cortes, color, tratamientos y peinados para mujeres y hombres. Turnos por WhatsApp, de martes a sábado."
   schemas={[schemaNegocio(base)]}
 >
-  <Hero />
-  <FotoLocal />
-  <Turno />
-  <Servicios modo="inicio" />
-  <Carla modo="inicio" />
-  <Galeria modo="inicio" />
-  <Visitanos modo="inicio" />
+  <section class="portada" aria-labelledby="portada-titulo">
+    <div class="contenedor portada-grilla">
+      <div class="portada-texto">
+        <p class="t-etiqueta apagado">El Tirol 625 · Parque Horizonte · Córdoba</p>
+        <h1 id="portada-titulo" class="t-hero mt-4">Corte, color y peinado en Parque Horizonte.</h1>
+        <p class="mt-5 medida">Peluquería para mujeres y hombres. Atención con turno, de martes a sábado.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={enlaceWhatsApp()} class="btn" target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Pedir turno</a>
+          <a href={sitio.telefono.enlace} class="enlace telefono">{sitio.telefono.visible}</a>
+        </div>
+      </div>
+      <Foto foto={local.interior} prioridad sizes="(min-width: 64rem) 55vw, 100vw" />
+    </div>
+  </section>
+
+  <section class="seccion servicios" aria-labelledby="servicios-titulo">
+    <div class="contenedor">
+      <div class="cabeza">
+        <h2 id="servicios-titulo" class="t-seccion">Servicios</h2>
+        <a href="/servicios" class="enlace">Ver todos los servicios</a>
+      </div>
+      <div class="servicios-grilla">
+        <a href={`/servicios#${destacada.id}`} class="destacado">
+          <h3 class="t-seccion">{destacada.nombre}</h3>
+          <p class="mt-3 medida">{destacada.resumen}</p>
+        </a>
+        <ul class="resto">
+          {resto.map((c) => (
+            <li>
+              <a href={`/servicios#${c.id}`} class="item">
+                <h3 class="t-sub">{c.nombre}</h3>
+                <p class="apagado">{c.resumen}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="mt-10 t-dato apagado precio">Los precios dependen del largo y de la cantidad de pelo, y se consultan por WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="trabajos-titulo">
+    <div class="contenedor">
+      <div class="cabeza">
+        <h2 id="trabajos-titulo" class="t-seccion">Trabajos</h2>
+        <a href="/trabajos" class="enlace">Ver todos los trabajos</a>
+      </div>
+      <div class="trabajos">
+        {trabajos.slice(0, 3).map((f) => <Foto foto={f} sizes="(min-width: 64rem) 25vw, 33vw" conPie />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="carla" class="seccion oscuro" aria-labelledby="carla-titulo">
+    <div class="contenedor carla">
+      <Foto foto={carla} class="carla-foto" sizes="(min-width: 64rem) 24rem, 60vw" />
+      <div>
+        <h2 id="carla-titulo" class="t-seccion">Carla</h2>
+        <p class="mt-5 medida">Atiende en El Tirol 625 desde <Falta dato="año" />. <Falta dato="formación y salones donde trabajó antes" />.</p>
+        <p class="mt-4 medida">Antes de un color o de un tratamiento revisa el estado del pelo y define en cuántas sesiones conviene hacerlo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="donde-titulo">
+    <div class="contenedor donde">
+      <div>
+        <h2 id="donde-titulo" class="t-seccion">El Tirol 625</h2>
+        <p class="mt-3">Parque Horizonte, Córdoba.</p>
+        <div class="mt-8"><Horario /></div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={enlaceWhatsApp()} class="btn" target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Pedir turno</a>
+          <a href="/como-llegar" class="btn btn-linea">Cómo llegar</a>
+        </div>
+      </div>
+      <Mapa />
+    </div>
+  </section>
 </Base>
+
+<style>
+  .portada { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 7vw, 5.5rem); }
+  .portada-grilla { display: grid; gap: 2.5rem; align-items: end; }
+  @media (min-width: 64rem) { .portada-grilla { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .telefono { font-family: var(--font-narrow); font-weight: 500; font-size: 1.0625rem; }
+
+  .cabeza { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 2rem; }
+
+  .servicios { background: var(--color-claro); }
+  .servicios-grilla { display: grid; gap: 2rem; }
+  @media (min-width: 64rem) { .servicios-grilla { grid-template-columns: 7fr 5fr; gap: 4rem; align-items: start; } }
+  .destacado { display: block; text-decoration: none; }
+  .destacado .t-seccion { font-size: clamp(2.75rem, 1.8rem + 4vw, 4.5rem); }
+  .destacado p { font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); }
+  .resto { display: grid; gap: 1.5rem; }
+  .item { display: block; text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .destacado:hover h3, .item:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  }
+  .precio { font-size: 0.9375rem; }
+
+  .trabajos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.5rem, 1.5vw, 1rem); }
+
+  .carla { display: grid; gap: 2rem; align-items: center; }
+  .carla :global(.carla-foto) { max-width: 16rem; }
+  @media (min-width: 48rem) { .carla { grid-template-columns: minmax(12rem, 22rem) 1fr; gap: clamp(2rem, 6vw, 5rem); } .carla :global(.carla-foto) { max-width: none; } }
+
+  .donde { display: grid; gap: 2.5rem; }
+  @media (min-width: 64rem) { .donde { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; } }
+</style>

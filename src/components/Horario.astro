@@ -1,0 +1,24 @@
+---
+// Horario de la semana, de lunes a domingo.
+import { horarioSemanal } from '../data/sitio';
+
+const semana = horarioSemanal();
+---
+<table class="horario">
+  <caption class="sr-only">Horario de atención</caption>
+  <tbody>
+    {semana.map((d) => (
+      <tr class:list={[d.horas === 'Cerrado' && 'cerrado']}>
+        <th scope="row">{d.nombre}</th>
+        <td>{d.horas}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .horario { width: 100%; max-width: 22rem; border-collapse: collapse; font-family: var(--font-narrow); font-weight: 500; font-size: 1rem; }
+  th, td { padding: 0.3rem 0; text-align: left; font-weight: 500; }
+  td { text-align: right; }
+  .cerrado { color: var(--color-gris); }
+</style>

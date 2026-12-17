@@ -1,0 +1,21 @@
+---
+// Mapa de Google embebido. El ancho manda y la altura sale de la proporción:
+// antes un alto mínimo con aspect-ratio forzaba el ancho a ~805 px y
+// desbordaba la página en el celular.
+import { sitio } from '../data/sitio';
+---
+<div class="mapa">
+  <iframe
+    src={sitio.google.mapaEmbebido}
+    title="Mapa de Con Estilo en Google Maps"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen
+  ></iframe>
+</div>
+
+<style>
+  .mapa { width: 100%; aspect-ratio: 4 / 3; background: var(--color-piedra); }
+  @media (min-width: 48rem) { .mapa { aspect-ratio: 16 / 10; } }
+  iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(1); }
+</style>

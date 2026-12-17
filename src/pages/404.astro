@@ -1,33 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
+import Icono from '../components/Icono.astro';
 import { enlaceWhatsApp } from '../data/sitio';
 ---
-<Base titulo="Página no encontrada · Con Estilo" descripcion="La página que buscabas no existe." flotante={false}>
-  <section class="contenedor flex min-h-[100svh] flex-col justify-center py-32">
-    <Logo variante="isotipo" class="h-auto w-16 text-piedra" decorativo />
-    <p class="nota mt-10">Error 404</p>
-    <h1 class="titulo mt-6 max-w-[16ch]">Esta página se cortó de más.</h1>
-    <p class="lead mt-8 max-w-[34rem]">No la encontramos. Puede que el enlace esté mal escrito o que la página ya no exista. Mientras tanto:</p>
-    <ul class="atajos mt-10">
-      <li><a href="/#asesor">Ver qué necesita tu pelo</a></li>
-      <li><a href="/#servicios">Ver los servicios</a></li>
-      <li><a href={enlaceWhatsApp()} target="_blank" rel="noopener">Pedir turno por WhatsApp</a></li>
-    </ul>
+<Base titulo="Página no encontrada · Con Estilo" descripcion="La página que buscabas no existe.">
+  <section class="contenedor pagina">
+    <h1 class="t-hero">Esta página se cortó de más.</h1>
+    <p class="mt-6 medida">El enlace está desactualizado o la página ya no existe.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/" class="btn btn-linea">Ir al inicio</a>
+      <a href={enlaceWhatsApp()} class="btn" target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Pedir turno</a>
+    </div>
   </section>
 </Base>
 
 <style>
-  .atajos { max-width: 34rem; display: grid; gap: 0.25rem; }
-  .atajos a {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    min-height: 3rem;
-    color: var(--color-carbon);
-    font-weight: 500;
-    text-decoration: none;
-  }
-  @media (hover: hover) and (pointer: fine) { .atajos a:hover { text-decoration: underline; text-underline-offset: 0.2em; }}
-  .atajos a:active { color: var(--color-grafito); }
+  .pagina { padding-block: clamp(3rem, 10vw, 8rem); }
 </style>

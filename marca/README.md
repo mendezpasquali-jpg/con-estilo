@@ -47,9 +47,9 @@ señal más reconocible de sitio hecho con IA. El único color es el verde del b
 
 ## Tipografías
 
-Cambiadas el 2026-12-16, tomadas de los sitios de salones que se usaron de referencia:
+Cambiadas el 2026-12-17 (ver `04-tipografia.md` del material de la auditoría):
 
-- **EB Garamond** (variable, peso 400 a 800): títulos, logo y también el texto corrido. Es la versión libre de la Garamond que usa Taylor Taylor London.
-- **Jost** (variable, peso 400 a 600): solo etiquetas, navegación y botones, en mayúsculas espaciadas. Es la versión libre de Futura (Andy LeCompte), de la misma familia que Brandon Grotesque (Duck & Dry) y Gotham (Taylor Taylor).
+- **Archivo** (Omnibus-Type, Buenos Aires), pesos 400, 500 y 600: todo el sitio y el logo.
+- **Archivo Narrow** 500: horarios y datos.
 
-Antes eran Bodoni Moda y Hanken Grotesk. En el sitio se autoalojan con el subset latino. No se suma una tercera familia.
+Autoalojadas en `public/fonts/`, subsets latin y latin-ext. Antes eran EB Garamond y Jost.

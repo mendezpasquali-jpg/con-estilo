@@ -1,63 +1,39 @@
 ---
 import Logo from './Logo.astro';
-import { sitio, enlaceWhatsApp, horarioAgrupado } from '../data/sitio';
+import { sitio, enlaceWhatsApp, horarioAgrupado, direccionCompleta } from '../data/sitio';
 
 const anio = new Date().getFullYear();
 ---
-<footer class="pie oscuro" aria-labelledby="pie-titulo">
-  <h2 id="pie-titulo" class="sr-only">Datos de contacto</h2>
+<footer class="pie oscuro">
   <div class="contenedor">
-    <div class="pie-grilla">
-      <Logo variante="vertical" class="pie-logo" decorativo />
-
-      <address class="not-italic">
-        {sitio.direccion.calle}<br />
-        {sitio.direccion.barrio}, {sitio.direccion.ciudad}
-      </address>
-
-      <p>
-        {horarioAgrupado().map((h) => (
-          <>{h.dias}, de {h.horas}<br /></>
-        ))}
-        <span class="text-ceniza">Domingo y lunes, cerrado</span>
+    <div class="grilla">
+      <a href="/" class="marca" aria-label="Con Estilo, inicio">
+        <Logo variante="isotipo" class="corona" decorativo />
+        <span>Con Estilo</span>
+      </a>
+      <p>{direccionCompleta}</p>
+      <p class="t-dato">
+        {horarioAgrupado().map((h) => (<>{h.dias}, {h.horas}<br /></>))}
+        <span class="apagado">Domingo y lunes, cerrado</span>
       </p>
-
       <p>
         <a href={enlaceWhatsApp()} class="enlace" target="_blank" rel="noopener">WhatsApp</a><br />
-        <a href={sitio.telefono.enlace} class="enlace">{sitio.telefono.visible}</a><br />
-        <a href={sitio.google.ficha} class="enlace" target="_blank" rel="noopener">Ficha en Google</a>
+        <a href={sitio.telefono.enlace} class="enlace">{sitio.telefono.visible}</a>
       </p>
-
-      <nav aria-label="Páginas del sitio">
-        <ul class="grid gap-1">
-          <li><a href="/servicios" class="enlace">Servicios</a></li>
-          <li><a href="/carla" class="enlace">Carla</a></li>
-          <li><a href="/trabajos" class="enlace">Trabajos</a></li>
-          <li><a href="/turnos" class="enlace">Turnos</a></li>
-          <li><a href="/como-llegar" class="enlace">Cómo llegar</a></li>
-        </ul>
-      </nav>
     </div>
-
-    <div class="pie-base nota">
-      <p>© {anio} {sitio.nombre}, peluquería unisex en {sitio.direccion.barrio}.</p>
+    <div class="base t-dato apagado">
+      <p>© {anio} Con Estilo</p>
       <a href="/privacidad" class="enlace">Privacidad</a>
     </div>
   </div>
 </footer>
 
 <style>
-  .pie { padding-top: clamp(4.5rem, 9vw, 7rem); font-size: 1.0625rem; }
-  .pie-grilla { display: grid; gap: 2.5rem; align-items: start; }
-  @media (min-width: 48rem) { .pie-grilla { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 64rem) { .pie-grilla { grid-template-columns: 1.3fr 1fr 1fr 0.8fr 0.8fr; } }
-  .pie :global(.pie-logo) { width: 11rem; height: auto; color: var(--color-hueso); }
-  .pie-base {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.75rem 2rem;
-    margin-top: clamp(4rem, 8vw, 6rem);
-    padding-block: 1.75rem;
-  }
+  .pie { padding-top: clamp(3rem, 6vw, 4.5rem); font-size: 1rem; }
+  .grilla { display: grid; gap: 1.75rem; }
+  @media (min-width: 48rem) { .grilla { grid-template-columns: 1.2fr 1fr 1fr 0.8fr; align-items: start; } }
+  .marca { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; font-size: 1.25rem; font-weight: 600; }
+  .marca :global(.corona) { width: 1.6rem; height: auto; }
+  .t-dato { font-size: 1rem; }
+  .base { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-block: 1.5rem; }
 </style>

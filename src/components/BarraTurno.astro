@@ -1,0 +1,34 @@
+---
+// Barra fija abajo en el celular, siempre visible, con un solo botón.
+// Es el único lugar del sitio con color: el verde de WhatsApp.
+import Icono from './Icono.astro';
+import { enlaceWhatsApp } from '../data/sitio';
+---
+<a href={enlaceWhatsApp()} class="barra" target="_blank" rel="noopener">
+  <Icono nombre="whatsapp" class="h-5 w-5" />
+  Pedir turno
+</a>
+
+<style>
+  .barra {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: var(--alto-barra);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--color-whatsapp);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .barra:active { background: #188f47; }
+  .barra:focus-visible { outline-color: #fff; outline-offset: -4px; }
+  @media (min-width: 64rem) { .barra { display: none; } }
+</style>

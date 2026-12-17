@@ -1,45 +1,20 @@
 @import "tailwindcss";
 
-/* Fuentes autoalojadas, solo subset latino (incluye tildes, ñ, ¿ y ¡).
-   EB Garamond: la Garamond de Taylor Taylor, para títulos y texto.
-   Jost: la geométrica tipo Futura (Andy LeCompte), solo para botones,
-   navegación y notas chicas, siempre en minúscula normal. */
-@font-face {
-  font-family: "EB Garamond";
-  src: url("/fonts/eb-garamond.woff2") format("woff2-variations");
-  font-weight: 400 800;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Jost";
-  src: url("/fonts/jost.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* Respaldo con métricas ajustadas: reduce el salto de layout mientras cargan. */
-@font-face {
-  font-family: "Garamond Respaldo";
-  src: local("Georgia");
-  size-adjust: 88%;
-  ascent-override: 106%;
-  descent-override: 31%;
-}
-@font-face {
-  font-family: "Jost Respaldo";
-  src: local("Arial");
-  size-adjust: 96%;
-  ascent-override: 111%;
-  descent-override: 39%;
-}
+/* Archivo (Omnibus-Type, Buenos Aires) y Archivo Narrow para datos.
+   Autoalojadas, subsets latin y latin-ext. Solo se precarga la 600. */
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo-400-ext.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo-500-ext.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo-600-ext.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Archivo Narrow"; src: url("/fonts/archivo-narrow-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo Narrow"; src: url("/fonts/archivo-narrow-500-ext.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* Respaldo con métricas cercanas mientras carga Archivo. */
+@font-face { font-family: "Archivo Respaldo"; src: local("Arial"); size-adjust: 102%; ascent-override: 86%; descent-override: 22%; }
 
-/* Paleta del local, en tonos suaves: carbón en lugar de negro y hueso en
-   lugar de blanco, con una piedra intermedia para alternar secciones. Sin
-   crema (la señal número uno de sitio hecho con IA) y sin acentos de color:
-   el único color es el verde del botón de WhatsApp. Ver CLAUDE.md. */
+/* Paleta del local en tonos suaves. El único color es el verde de WhatsApp,
+   en la barra de turno del celular. */
 @theme {
   --color-*: initial;
   --color-carbon: #262524;
@@ -52,15 +27,14 @@
   --color-whatsapp: #1fa855;
 
   --font-*: initial;
-  --font-serif: "EB Garamond", "Garamond Respaldo", Georgia, serif;
-  --font-sans: "Jost", "Jost Respaldo", Arial, sans-serif;
+  --font-sans: "Archivo", "Archivo Respaldo", Arial, sans-serif;
+  --font-narrow: "Archivo Narrow", "Archivo", "Archivo Respaldo", Arial, sans-serif;
 
   --radius-*: initial;
   --shadow-*: initial;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-rapida: 160ms;
-  --dur-media: 380ms;
+  --dur: 160ms;
 
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
@@ -71,33 +45,26 @@
 @layer base {
   :root {
     --margen: clamp(1.25rem, 5vw, 4rem);
-    --alto-header: 4.75rem;
+    --alto-barra: 4rem;
     color-scheme: light;
   }
-  html {
-    scroll-padding-top: calc(var(--alto-header) + 1rem);
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
-  }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
     background: var(--color-hueso);
     color: var(--color-carbon);
-    font-family: var(--font-serif);
-    font-size: 1.1875rem;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17 px */
+    font-weight: 400;
     line-height: 1.6;
-    font-variant-numeric: oldstyle-nums;
-    font-kerning: normal;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
-    text-rendering: optimizeLegibility;
   }
+  /* En el celular, lugar para la barra fija de turno. */
+  @media (max-width: 63.99rem) { body { padding-bottom: calc(var(--alto-barra) + env(safe-area-inset-bottom)); } }
   ::selection { background: var(--color-carbon); color: var(--color-hueso); }
-  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-  h1, h2, h3, h4 { font-weight: inherit; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-carbon); outline-offset: 3px; }
+  h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; }
   p { text-wrap: pretty; }
   img, svg { display: block; }
   button { cursor: pointer; }
@@ -107,81 +74,55 @@
 @layer components {
   .contenedor {
     width: 100%;
-    max-width: calc(80rem + var(--margen) * 2);
+    max-width: calc(76rem + var(--margen) * 2);
     margin-inline: auto;
     padding-inline: var(--margen);
   }
 
-  /* Tipografía. Garamond regular: el peso lo da el tamaño, no el negro.
-     Jost solo para la interfaz chica, siempre en minúscula normal. */
-  .titulo {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
-    line-height: 1;
-    letter-spacing: -0.015em;
-  }
-  .subtitulo {
-    font-family: var(--font-serif);
-    font-weight: 500;
-    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
-    line-height: 1.15;
-  }
-  .cita {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(1.625rem, 2.8vw, 2.375rem);
-    line-height: 1.22;
-    letter-spacing: -0.01em;
-  }
-  .lead { font-size: clamp(1.25rem, 1.5vw, 1.4375rem); line-height: 1.5; }
-  .nota { font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.5; color: var(--color-gris); }
-  .oscuro .nota { color: var(--color-ceniza); }
-  .medida { max-width: 34rem; }
+  /* Escala de 04-tipografia.md (celular → escritorio). */
+  .t-hero { font-size: clamp(2.375rem, 1.6rem + 3.6vw, 4rem); line-height: 1.02; letter-spacing: -0.02em; font-weight: 600; }
+  .t-seccion { font-size: clamp(1.875rem, 1.55rem + 1.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; }
+  .t-sub { font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); line-height: 1.35; font-weight: 500; }
+  .t-dato { font-family: var(--font-narrow); font-size: 0.8125rem; line-height: 1.4; font-weight: 500; }
+  .t-etiqueta { font-family: var(--font-narrow); font-size: 0.8125rem; line-height: 1.4; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+  .apagado { color: var(--color-gris); }
+  .medida { max-width: 36rem; }
 
-  /* Botón: negro, recto, en Jost. Sin flechas ni rellenos que barren. */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.7rem;
-    min-height: 3.25rem;
-    padding: 0 1.6rem;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0 1.4rem;
     border: 1px solid var(--color-carbon);
     background: var(--color-carbon);
     color: var(--color-hueso);
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 500;
+    font-size: 0.9375rem; /* 15 px */
+    font-weight: 600;
+    line-height: 1;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color var(--dur-rapida) var(--ease-out), color var(--dur-rapida) var(--ease-out), transform var(--dur-rapida) var(--ease-out);
+    transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
   }
-  .btn svg { width: 1.2rem; height: 1.2rem; flex: none; }
-  .btn:active { transform: scale(0.98); }
-  .btn-claro { background: transparent; color: var(--color-carbon); }
-  .oscuro .btn { background: var(--color-hueso); color: var(--color-carbon); border-color: var(--color-hueso); }
-  .oscuro .btn-claro { background: transparent; color: var(--color-hueso); }
+  .btn svg { width: 1.15rem; height: 1.15rem; flex: none; }
+  .btn-linea { background: transparent; color: var(--color-carbon); }
   @media (hover: hover) and (pointer: fine) {
     .btn:hover { background: var(--color-grafito); border-color: var(--color-grafito); }
-    .btn-claro:hover { background: var(--color-carbon); color: var(--color-hueso); border-color: var(--color-carbon); }
-    .oscuro .btn:hover { background: var(--color-piedra); border-color: var(--color-piedra); }
-    .oscuro .btn-claro:hover { background: var(--color-hueso); color: var(--color-carbon); }
+    .btn-linea:hover { background: var(--color-carbon); color: var(--color-hueso); }
   }
+  .btn:active { background: var(--color-grafito); color: var(--color-hueso); }
 
-  /* Enlace: subrayado fino que se engrosa al pasar el mouse. */
-  .enlace {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-    transition: text-decoration-thickness var(--dur-rapida) var(--ease-out);
-  }
+  .enlace { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   @media (hover: hover) and (pointer: fine) { .enlace:hover { text-decoration-thickness: 2px; } }
 
+  .seccion { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
   .oscuro { background: var(--color-carbon); color: var(--color-hueso); }
+  .oscuro .apagado { color: var(--color-ceniza); }
+  .oscuro .btn { background: var(--color-hueso); color: var(--color-carbon); border-color: var(--color-hueso); }
 
-  /* Espejo: la forma de los espejos del local, para las fotos de personas. */
-  .espejo { border-radius: 999px 999px 0 0 / 38% 38% 0 0; overflow: hidden; }
+  /* Dato que falta: queda visible y marcado hasta que Carla lo pase. */
+  .falta { background: var(--color-piedra); color: var(--color-carbon); padding: 0 0.25em; }
 }
 
 .sr-only-focusable:not(:focus) {

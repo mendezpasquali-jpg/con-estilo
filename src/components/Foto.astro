@@ -1,85 +1,52 @@
 ---
-// Foto optimizada (AVIF + WebP, varios anchos) o, mientras no exista, un
-// marcador sobrio del mismo tamaño que describe la foto que hace falta.
+// Foto con proporción fija (4:5 vertical, 3:2 el local).
+// Si falta la foto, queda el hueco: en desarrollo dice qué foto va; en el
+// sitio publicado es un marco neutro, sin texto ni íconos.
 import { Picture } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import Logo from './Logo.astro';
+import type { Foto } from '../data/fotos';
 
 interface Props {
-  imagen?: ImageMetadata;
-  alt?: string;
-  proporcion: string; // p. ej. "4 / 5"
-  falta: string; // descripción de la foto pendiente
-  anchos?: number[];
+  foto: Foto;
   sizes?: string;
   prioridad?: boolean;
-  tono?: 'claro' | 'oscuro';
   class?: string;
+  conPie?: boolean;
 }
-const {
-  imagen,
-  alt = '',
-  proporcion,
-  falta,
-  anchos = [480, 800, 1200, 1600],
-  sizes = '(min-width: 64rem) 50vw, 100vw',
-  prioridad = false,
-  tono = 'claro',
-  class: clase,
-} = Astro.props;
+const { foto, sizes = '(min-width: 64rem) 40vw, 100vw', prioridad = false, class: clase, conPie = false } = Astro.props;
 const dev = import.meta.env.DEV;
+const ratio = foto.proporcion === '4:5' ? '4 / 5' : '3 / 2';
 ---
-<div class:list={['foto', `foto-${tono}`, clase]} style={`aspect-ratio: ${proporcion}`}>
-  {
-    imagen ? (
+<figure class:list={['foto', clase]}>
+  <div class="marco" style={`aspect-ratio: ${ratio}`}>
+    {foto.imagen ? (
       <Picture
-        src={imagen}
-        alt={alt}
+        src={foto.imagen}
+        alt={foto.alt}
         formats={['avif', 'webp']}
-        widths={anchos.filter((w) => w <= imagen.width)}
+        widths={[480, 800, 1200, 1600].filter((w) => w <= foto.imagen!.width)}
         sizes={sizes}
         loading={prioridad ? 'eager' : 'lazy'}
         fetchpriority={prioridad ? 'high' : 'auto'}
         decoding="async"
       />
     ) : (
-      <div class="marcador" aria-hidden="true" data-falta={dev ? falta : undefined}>
-        <Logo variante="isotipo" class="marcador-corona" decorativo />
-        {dev && <span class="marcador-nota">Foto pendiente · {falta}</span>}
-      </div>
-    )
-  }
-</div>
+      dev && <span class="pendiente">FOTO PENDIENTE: {foto.descripcion}</span>
+    )}
+  </div>
+  {conPie && foto.imagen && foto.pie && <figcaption class="t-dato apagado mt-2">{foto.pie}</figcaption>}
+</figure>
 
 <style>
-  .foto { position: relative; overflow: hidden; width: 100%; }
-  .foto :global(picture), .foto :global(img) { width: 100%; height: 100%; }
-  .foto :global(img) { object-fit: cover; }
-
-  .marcador {
+  .foto { margin: 0; }
+  .marco { position: relative; overflow: hidden; width: 100%; background: var(--color-piedra); }
+  .marco :global(picture), .marco :global(img) { width: 100%; height: 100%; }
+  .marco :global(img) { object-fit: cover; }
+  .pendiente {
     position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    /* Trama muy leve para que el bloque no se lea como un error. */
-    background-image:
-      repeating-linear-gradient(135deg, transparent 0 11px, rgb(0 0 0 / 0.035) 11px 12px);
-  }
-  .foto-claro { background: #e6e4df; color: var(--color-piedra); }
-  .foto-claro .marcador :global(.marcador-corona) { color: #cfccc6; }
-  .foto-oscuro { background: var(--color-grafito); }
-  .foto-oscuro .marcador {
-    background-image: repeating-linear-gradient(135deg, transparent 0 11px, rgb(255 255 255 / 0.035) 11px 12px);
-  }
-  .foto-oscuro .marcador :global(.marcador-corona) { color: #4a4744; }
-  .marcador :global(.marcador-corona) { width: clamp(3rem, 22%, 7rem); height: auto; }
-  .marcador-nota {
-    position: absolute;
-    left: 0.75rem;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    font: 500 0.6875rem/1.4 var(--font-sans);
-    letter-spacing: 0.04em;
-    color: #b4543a;
+    inset: auto 0.75rem 0.75rem 0.75rem;
+    font-family: var(--font-narrow);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--color-gris);
   }
 </style>

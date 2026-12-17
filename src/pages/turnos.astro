@@ -1,82 +1,86 @@
 ---
-// Turnos: cómo pedirlo, cómo venir y las reglas (idea tomada de la política de
-// reservas de MALA, en versión de una peluquera que trabaja sola).
+// Turnos: los cinco mensajes de WhatsApp, qué tener en cuenta antes de venir y
+// las preguntas frecuentes (las únicas del sitio). Los botones son enlaces
+// directos: funcionan sin JavaScript.
 import Base from '../layouts/Base.astro';
-import CabeceraPagina from '../components/CabeceraPagina.astro';
-import Turno from '../components/Turno.astro';
-import Preguntas from '../components/Preguntas.astro';
-import Regalo from '../components/Regalo.astro';
-import Pendiente from '../components/Pendiente.astro';
-import { paginaTurnos, preguntas, pendientePreguntas } from '../data/contenido';
-import { schemaMigas, schemaPreguntas } from '../lib/schema';
+import Falta from '../components/Falta.astro';
+import Icono from '../components/Icono.astro';
+import { botones, antesDeVenir } from '../data/turnos';
+import { enlaceWhatsApp } from '../data/sitio';
 
-const base = Astro.site!;
-const migas: [string, string][] = [['Turnos', '/turnos']];
-const dev = import.meta.env.DEV;
-const { pasos, antesDeVenir, reglas } = paginaTurnos;
+// Preguntas en la página y en el JSON-LD (la de "¿Cuánto tarda?" se publica en
+// el JSON-LD cuando Carla pase los tiempos).
+const preguntasSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: '¿Hay que sacar turno?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Se atiende solo con turno, de martes a sábado.' } },
+    { '@type': 'Question', name: '¿Atienden hombres?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. También se hacen cortes de hombre.' } },
+  ],
+};
 ---
 <Base
-  titulo="Turnos por WhatsApp · Con Estilo, peluquería en Parque Horizonte, Córdoba"
-  descripcion="Cómo pedir turno en Con Estilo, qué tener en cuenta antes de venir y las preguntas más comunes. Turnos por WhatsApp, de martes a sábado."
-  schemas={[schemaMigas(base, migas), schemaPreguntas(base, '/turnos', preguntas)]}
+  titulo="Pedir turno · Con Estilo, peluquería en Parque Horizonte, Córdoba"
+  descripcion="Turnos por WhatsApp, de martes a sábado. Qué tener en cuenta antes de venir a Con Estilo, El Tirol 625, Parque Horizonte, Córdoba."
+  schemas={[preguntasSchema]}
 >
-  <CabeceraPagina titulo="Turnos" bajada="Los turnos se piden por WhatsApp, de martes a sábado." migas={migas} />
+  <div class="contenedor pagina">
+    <h1 class="t-hero">Pedir turno</h1>
+    <p class="mt-5 medida">Los turnos se coordinan por WhatsApp, de martes a sábado.</p>
 
-  <Turno />
+    <ul class="botones mt-10">
+      {botones.map((b) => (
+        <li>
+          <a href={enlaceWhatsApp(b.mensaje)} class="btn btn-linea boton" target="_blank" rel="noopener">
+            <Icono nombre="whatsapp" /> {b.texto}
+          </a>
+        </li>
+      ))}
+    </ul>
 
-  <section class="bloque" aria-labelledby="como-titulo">
-    <div class="contenedor grilla">
-      <div>
-        <h2 id="como-titulo" class="titulo">Cómo es el turno</h2>
-        <ol class="pasos mt-10">
-          {pasos.map((p, i) => (
-            <li>
-              <span class="paso-numero" aria-hidden="true">{i + 1}</span>
-              <p>{p}</p>
-            </li>
+    <div class="dos mt-20">
+      <section aria-labelledby="antes-titulo">
+        <h2 id="antes-titulo" class="t-seccion">Antes de venir</h2>
+        <dl class="antes mt-6">
+          {antesDeVenir.map((a) => (
+            <div>
+              <dt class="t-sub">{a.caso}</dt>
+              <dd class="apagado">{a.indicacion}</dd>
+            </div>
           ))}
-        </ol>
-      </div>
+        </dl>
+      </section>
 
-      <div>
-        <h2 class="titulo">Antes de venir</h2>
-        <Pendiente nota={paginaTurnos.pendienteAntes} class="mt-10">
-          <dl class="antes">
-            {antesDeVenir.map((a) => (
-              <div>
-                <dt class="subtitulo">{a.titulo}</dt>
-                <dd class="mt-2 text-grafito">{a.texto}</dd>
-              </div>
-            ))}
-          </dl>
-        </Pendiente>
-      </div>
+      <section aria-labelledby="preguntas-titulo">
+        <h2 id="preguntas-titulo" class="t-seccion">Preguntas</h2>
+        <dl class="antes mt-6">
+          <div>
+            <dt class="t-sub">¿Hay que sacar turno?</dt>
+            <dd class="apagado">Sí. Se atiende solo con turno, de martes a sábado.</dd>
+          </div>
+          <div>
+            <dt class="t-sub">¿Atienden hombres?</dt>
+            <dd class="apagado">Sí. También se hacen cortes de hombre.</dd>
+          </div>
+          <div>
+            <dt class="t-sub">¿Cuánto tarda cada servicio?</dt>
+            <dd class="apagado">
+              Un corte, <Falta dato="minutos" />. Un color con mechas, <Falta dato="horas" />. Una decoloración completa puede llevar la tarde.
+            </dd>
+          </div>
+        </dl>
+      </section>
     </div>
-
-    {(reglas.length > 0 || dev) && (
-      <div class="contenedor mt-20">
-        <h2 class="titulo">Reglas del turno</h2>
-        <Pendiente nota={paginaTurnos.pendienteReglas} class="mt-8 medida">
-          <ul class="grid gap-3">
-            {(reglas.length ? reglas : ['Tolerancia de llegada', 'Hasta cuándo cancelar o cambiar el turno', 'Seña para color o eventos']).map((r) => (
-              <li>{r}</li>
-            ))}
-          </ul>
-        </Pendiente>
-      </div>
-    )}
-  </section>
-
-  <Preguntas titulo="Preguntas" lista={preguntas} pendiente={pendientePreguntas} />
-  <Regalo />
+  </div>
 </Base>
 
 <style>
-  .bloque { padding-block: clamp(5rem, 11vw, 9rem); }
-  .grilla { display: grid; gap: 4.5rem; }
-  @media (min-width: 64rem) { .grilla { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 7rem); } }
-  .pasos { display: grid; gap: 2rem; max-width: 32rem; }
-  .pasos li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; align-items: baseline; }
-  .paso-numero { font-size: 2rem; line-height: 1; font-variant-numeric: lining-nums; }
-  .antes { display: grid; gap: 1.75rem; max-width: 34rem; }
+  .pagina { padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 9vw, 6.5rem); }
+  .botones { display: grid; gap: 0.5rem; max-width: 40rem; }
+  @media (min-width: 40rem) { .botones { grid-template-columns: repeat(2, 1fr); } }
+  .boton { width: 100%; justify-content: flex-start; min-height: 3.5rem; white-space: normal; text-align: left; }
+  .dos { display: grid; gap: 3.5rem; }
+  @media (min-width: 64rem) { .dos { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+  .antes { display: grid; gap: 1.25rem; max-width: 34rem; }
+  dd { margin-top: 0.15rem; }
 </style>

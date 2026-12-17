@@ -1,65 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
-import Pendiente from '../components/Pendiente.astro';
+import Falta from '../components/Falta.astro';
 import { sitio, enlaceWhatsApp } from '../data/sitio';
-
-const actualizada = '27 de septiembre de 2026';
 ---
 <Base
   titulo="Privacidad · Con Estilo"
-  descripcion="Qué datos trata el sitio de Con Estilo, peluquería unisex en Córdoba, y cómo ejercer tus derechos."
-  flotante={false}
+  descripcion="Qué datos trata el sitio de Con Estilo, peluquería en Parque Horizonte, Córdoba."
 >
-  <article class="contenedor legal">
-    <p class="nota">Actualizada el {actualizada}</p>
-    <h1 class="titulo mt-6">Privacidad</h1>
+  <article class="contenedor pagina">
+    <h1 class="t-hero">Privacidad</h1>
+    <div class="texto mt-8">
+      <p>Este sitio no tiene formularios, no usa cookies y no mide visitas. Los datos que se envían por WhatsApp se usan solo para coordinar el turno y no se comparten.</p>
 
-    <div class="legal-cuerpo mt-12">
-      <p class="lead">Este sitio no tiene formularios, no usa cookies y no mide visitas. Esta página explica qué datos entran en juego cuando lo usás.</p>
+      <h2 class="t-sub">Responsable</h2>
+      <p><Falta dato="nombre completo o razón social y CUIT" />. {sitio.direccion.calle}, {sitio.direccion.barrio}, {sitio.direccion.ciudad}. Teléfono {sitio.telefono.visible}.</p>
 
-      <h2>Quién es responsable</h2>
-      <Pendiente nota="Nombre completo (o razón social) y CUIT de quien figura como responsable de los datos.">
-        <p>{sitio.nombre}, {sitio.direccion.calle}, {sitio.direccion.barrio}, {sitio.direccion.ciudad}. Teléfono {sitio.telefono.visible}.</p>
-      </Pendiente>
+      <h2 class="t-sub">Servicios de terceros</h2>
+      <p>Los botones de turno abren WhatsApp, un servicio de Meta. El mapa de las páginas de inicio y de Cómo llegar es de Google Maps: al mostrarse, el navegador se conecta con Google. Cada servicio tiene su propia política de privacidad.</p>
+      <p>El servidor que aloja el sitio puede registrar datos técnicos de cada visita, como la dirección IP y el navegador, por seguridad.</p>
 
-      <h2>Qué datos se tratan</h2>
+      <h2 class="t-sub">Tus derechos</h2>
       <p>
-        El sitio no te pide datos. Si escribís por WhatsApp o llamás por teléfono, recibimos lo que vos compartas (tu nombre, tu número y lo que cuentes en el mensaje) y lo usamos
-        solo para darte turno y responder tu consulta. No lo vendemos ni lo cedemos a terceros.
-      </p>
-
-      <h2>Servicios de terceros</h2>
-      <p>
-        <b>WhatsApp.</b> Los botones de turno abren WhatsApp, un servicio de Meta con su propia política de privacidad.
-      </p>
-      <p>
-        <b>Google Maps.</b> La sección Cómo llegar muestra un mapa de Google. Cuando llegás a esa parte de la página, tu navegador se conecta con Google, que puede
-        registrar esa visita según su política de privacidad. Los enlaces “Cómo llegar” y “Leerlas todas” te llevan al sitio de Google.
-      </p>
-      <p>
-        <b>Alojamiento.</b> Como cualquier servidor web, el que aloja este sitio puede registrar datos técnicos de cada visita (dirección IP, navegador, fecha) por seguridad.
-      </p>
-
-      <h2>Tus derechos</h2>
-      <p>
-        Según la Ley 25.326 de Protección de Datos Personales, podés pedir acceso, corrección o eliminación de tus datos escribiendo por
-        <a href={enlaceWhatsApp('Hola, quería hacer una consulta sobre mis datos personales.')} class="underline underline-offset-4" target="_blank" rel="noopener">WhatsApp</a>.
-        La Agencia de Acceso a la Información Pública, órgano de control de esa ley, atiende las denuncias por incumplimiento.
+        Según la Ley 25.326 de Protección de Datos Personales, podés pedir acceso, corrección o eliminación de tus datos por
+        <a href={enlaceWhatsApp('Hola, quería hacer una consulta sobre mis datos personales.')} class="enlace" target="_blank" rel="noopener">WhatsApp</a>.
+        La Agencia de Acceso a la Información Pública es el órgano de control de esa ley.
       </p>
     </div>
   </article>
 </Base>
 
 <style>
-  .legal { padding-top: calc(var(--alto-header) + clamp(3rem, 8vw, 6rem)); padding-bottom: clamp(5rem, 10vw, 8rem); }
-  .legal-cuerpo { max-width: 42rem; }
-  .legal-cuerpo :global(h2) {
-    margin-top: 3rem;
-    font-family: var(--font-serif);
-    font-weight: 500;
-    font-size: 1.5rem;
-    line-height: 1.2;
-  }
-  .legal-cuerpo :global(p) { margin-top: 1rem; color: var(--color-grafito); }
-  .legal-cuerpo :global(b) { font-weight: 600; color: var(--color-carbon); }
+  .pagina { padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 9vw, 6.5rem); }
+  .texto { max-width: 40rem; }
+  .texto :global(p + p) { margin-top: 1rem; }
+  .texto :global(h2) { margin-top: 2.5rem; margin-bottom: 0.5rem; }
 </style>

@@ -1,0 +1,68 @@
+---
+// Una sola página de servicios, con un desplegable por categoría (<details>,
+// sin JavaScript). Las URLs viejas /servicios/<categoria> redirigen a
+// /servicios#<categoria> (public/_redirects) y el navegador abre esa sección.
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import { categorias } from '../data/servicios';
+import { enlaceWhatsApp } from '../data/sitio';
+---
+<Base
+  titulo="Servicios: color, cortes, tratamientos y peinados en Parque Horizonte, Córdoba · Con Estilo"
+  descripcion="Balayage, babylights, cobertura de canas, cortes de mujer y de hombre, nutrición, alisado y peinados para eventos en El Tirol 625, Parque Horizonte, Córdoba."
+>
+  <div class="contenedor pagina">
+    <h1 class="t-hero">Servicios</h1>
+
+    <div class="lista mt-10">
+      {categorias.map((c, i) => (
+        <details id={c.id} class="categoria" open={i === 0}>
+          <summary>
+            <span class="t-seccion">{c.nombre}</span>
+            <span class="signo" aria-hidden="true"><Icono nombre="mas" class="h-5 w-5" /></span>
+          </summary>
+          <dl class="items">
+            {c.servicios.map((s) => (
+              <div>
+                <dt class="t-sub">{s.nombre}</dt>
+                <dd class="apagado mt-1">{s.detalle}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      ))}
+    </div>
+
+    <div class="cierre">
+      <p class="t-sub">¿No sabés qué servicio pedir?</p>
+      <a href={enlaceWhatsApp('Hola Carla, quería consultarte qué me conviene hacerme.')} class="btn mt-5" target="_blank" rel="noopener">
+        <Icono nombre="whatsapp" /> Consultar por WhatsApp
+      </a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .pagina { padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 9vw, 6.5rem); }
+  .lista { max-width: 52rem; }
+  .categoria { background: var(--color-claro); }
+  .categoria + .categoria { margin-top: 0.5rem; }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    padding: 1.1rem clamp(1rem, 3vw, 1.75rem);
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .signo { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; }
+  .signo :global(svg) { transition: transform var(--dur) var(--ease-out); }
+  details[open] .signo :global(svg) { transform: rotate(45deg); }
+  @media (hover: hover) and (pointer: fine) { summary:hover .t-seccion { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; } }
+  .items { display: grid; gap: 1.25rem; padding: 0 clamp(1rem, 3vw, 1.75rem) 1.75rem; }
+  @media (min-width: 48rem) { .items { grid-template-columns: repeat(2, 1fr); column-gap: 2.5rem; } }
+  .cierre { margin-top: clamp(3rem, 6vw, 4.5rem); }
+</style>

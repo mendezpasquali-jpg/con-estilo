@@ -1,13 +1,10 @@
 // Fuente única de los datos del negocio. Ningún componente escribe a mano
 // teléfono, dirección, horarios ni enlaces: todo sale de acá.
-//
-// Convención de pendientes: cualquier dato que falte confirmar o redactar la
-// clienta lleva un campo `pendiente` con la explicación. `npm run pendientes`
-// los lista todos, y en `npm run dev` se marcan en pantalla.
+// Los datos que todavía no pasó Carla van en el texto como [COMPLETAR: …]
+// y están listados en datos-pendientes.md.
 
 export const sitio = {
   nombre: 'Con Estilo',
-  bajada: 'Peluquería Unisex',
   profesional: 'Carla',
 
   telefono: {
@@ -20,8 +17,6 @@ export const sitio = {
     // Formato de celular argentino en WhatsApp: 54 + 9 + característica + número.
     numero: '5493513874033',
     mensaje: 'Hola Carla, quería pedir un turno.',
-    pendiente:
-      'Probar que wa.me/5493513874033 abre el chat de la peluquería. Si el número es un fijo con WhatsApp Business, el formato correcto es 543513874033.',
   },
 
   direccion: {
@@ -41,10 +36,6 @@ export const sitio = {
     comoLlegar: 'https://www.google.com/maps/dir/?api=1&destination=Con+Estilo%2C+El+Tirol+625%2C+C%C3%B3rdoba',
     mapaEmbebido:
       'https://maps.google.com/maps?q=Con%20Estilo%2C%20El%20Tirol%20625%2C%20C%C3%B3rdoba&z=16&hl=es&output=embed',
-    // Puntaje copiado de la ficha. No se actualiza solo: revisarlo de vez en cuando.
-    puntaje: 4.7,
-    opiniones: 29,
-    relevado: '2026-09-27',
   },
 
   // Días: 0 domingo … 6 sábado. Horario confirmado por la clienta (el de Google).
@@ -65,9 +56,6 @@ export function enlaceWhatsApp(mensaje: string = sitio.whatsapp.mensaje) {
   return `https://wa.me/${sitio.whatsapp.numero}?text=${encodeURIComponent(mensaje)}`;
 }
 
-export function consultaServicio(servicio: string) {
-  return enlaceWhatsApp(`Hola Carla, quería consultar por ${servicio.toLowerCase()}.`);
-}
 
 const nombresDias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 

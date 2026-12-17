@@ -7,20 +7,18 @@ from text2path import text2path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
-GARAMOND = os.path.join(HERE, "fonts", "EBGaramond.ttf")
-JOST = os.path.join(HERE, "fonts", "Jost.ttf")
-INK = "#000000"
+ARCHIVO = os.path.join(HERE, "fonts", "Archivo.ttf")
+INK = "#262524"
 
-# Corona: cinco puntas, la central mas alta, valles concavos y una banda
-# fina separada por una luz.
+# Corona: cinco puntas, la central mas alta, valles concavos y una banda fina.
 CROWN = {
     "d": "M2 64L2 30Q14 74 26 13Q38 74 50 0Q62 74 74 13Q86 74 98 30L98 64Z"
          "M2 70H98V73.5H2Z",
     "bbox": (2, 0, 98, 73.5),
 }
 
-WORD = text2path(GARAMOND, "Con Estilo", 100, {"wght": 500}, -0.005)
-TAG = text2path(JOST, "PELUQUERÍA UNISEX", 22, {"wght": 450}, 0.34)
+# Nombre en Archivo 600 (la tipografia del sitio), sin bajada.
+WORD = text2path(ARCHIVO, "Con Estilo", 100, {"wght": 600, "wdth": 100}, -0.02)
 
 
 def fmt(v):
@@ -47,43 +45,33 @@ def svg(w, h, body, title):
 
 
 ww, wh = size(WORD)
-tw, th = size(TAG)
 cap = WORD["capHeight"]
 
 pieces = {}
 
-# Isotipo
+# Isotipo: favicon y avatar
 cw, ch = size(CROWN)
 pieces["isotipo.svg"] = svg(cw, ch, place(CROWN, 0, 0), "Con Estilo")
 
-# Logotipo (solo nombre): para el header
+# Logotipo: solo el nombre (imagen para compartir)
 pieces["logotipo.svg"] = svg(ww, wh, place(WORD, 0, 0), "Con Estilo")
 
-# Vertical: corona / nombre / bajada, centrados
-cs = (ww * 0.19) / cw
+# Vertical: corona sobre el nombre
+cs = (ww * 0.2) / cw
 ccw, cch = size(CROWN, cs)
-g1, g2 = cap * 0.34, cap * 0.5
-W = max(ww, tw)
-y = 0
-body = place(CROWN, (W - ccw) / 2, y, cs)
-y += cch + g1
-body += place(WORD, (W - ww) / 2, y)
-y += wh + g2
-body += place(TAG, (W - tw) / 2, y)
-y += th
-pieces["logo-vertical.svg"] = svg(W, y, body, "Con Estilo · Peluquería Unisex")
+g1 = cap * 0.32
+W = ww
+body = place(CROWN, (W - ccw) / 2, 0, cs)
+body += place(WORD, 0, cch + g1)
+pieces["logo-vertical.svg"] = svg(W, cch + g1 + wh, body, "Con Estilo")
 
-# Horizontal: corona a la izquierda del bloque nombre + bajada
-g2h = cap * 0.34
-block_h = wh + g2h + th
-cs2 = block_h * 0.78 / ch
+# Horizontal: corona a la izquierda del nombre (encabezado y pie)
+cs2 = cap * 0.95 / ch
 ccw2, cch2 = size(CROWN, cs2)
-gx = cap * 0.42
-left = ccw2 + gx
-body = place(CROWN, 0, (block_h - cch2) / 2, cs2)
-body += place(WORD, left, 0)
-body += place(TAG, left + (ww - tw) / 2 if tw < ww else left, wh + g2h)
-pieces["logo-horizontal.svg"] = svg(left + max(ww, tw), block_h, body, "Con Estilo · Peluquería Unisex")
+gx = cap * 0.32
+body = place(CROWN, 0, (wh - cch2) / 2 - cap * 0.04, cs2)
+body += place(WORD, ccw2 + gx, 0)
+pieces["logo-horizontal.svg"] = svg(ccw2 + gx + ww, wh, body, "Con Estilo")
 
 os.makedirs(OUT, exist_ok=True)
 for name, content in pieces.items():

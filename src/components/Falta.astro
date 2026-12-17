@@ -1,0 +1,7 @@
+---
+// Dato que solo puede pasar Carla. Queda visible como [COMPLETAR: …] y con
+// un comentario FALTA DATO en el HTML. Todos están en datos-pendientes.md.
+interface Props { dato: string }
+const { dato } = Astro.props;
+---
+<span class="falta">[COMPLETAR: {dato}]</span><Fragment set:html="<!-- FALTA DATO -->" />

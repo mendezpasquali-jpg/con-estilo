@@ -4,8 +4,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
-const TINTA = '#000000';
-const PAPEL = '#FFFFFF';
+const TINTA = '#262524';
+const PAPEL = '#F3F2EF';
 const raiz = new URL('../', import.meta.url);
 const pub = (f) => new URL(`public/${f}`, raiz);
 
@@ -15,6 +15,7 @@ const cuerpo = (svg) => svg.replace(/^.*?<g /s, '<g ').replace(/<\/svg>\s*$/, ''
 
 const isotipo = await leer('isotipo.svg');
 const vertical = await leer('logo-vertical.svg');
+const logotipo = await leer('logotipo.svg');
 
 /** Centra un SVG de logo dentro de un lienzo, ocupando `ancho` px de ancho. */
 function componer(svg, lienzoW, lienzoH, ancho, fondo, color, dy = 0) {
@@ -67,11 +68,7 @@ await png(componer(isotipo, 192, 192, 120, TINTA, PAPEL), pub('icono-192.png'));
 await png(componer(isotipo, 512, 512, 300, TINTA, PAPEL), pub('icono-512.png'));
 await png(componer(vertical, 512, 512, 400, PAPEL, TINTA), pub('logo.png'));
 
-// og.png 1200x630: logo vertical en papel sobre tinta, con un filete de marco.
-{
-  const base = componer(vertical, 1200, 630, 560, TINTA, PAPEL);
-  const marco = `<rect x="32" y="32" width="1136" height="566" fill="none" stroke="${PAPEL}" stroke-opacity="0.18" stroke-width="1"/>`;
-  await png(base.replace('</svg>', `${marco}</svg>`), pub('og.png'));
-}
+// og.png 1200x630: solo el nombre, en carbón sobre el color de fondo, sin íconos.
+await png(componer(logotipo, 1200, 630, 720, PAPEL, TINTA), pub('og.png'));
 
 console.log('Imágenes generadas en public/');
